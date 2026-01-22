@@ -1,0 +1,4 @@
+original_column_name,column_description,value_description
+atom_id,Identifier for an atom in a molecule,"Format is 'TR' followed by three digits, underscore, and a number (e.g., TR000_1)"
+atom_id2,Identifier for a second atom connected to the first atom,"Format is 'TR' followed by three digits, underscore, and a number (e.g., TR000_2)"
+bond_id,Identifier for a bond between two atoms,"Format combines two atom IDs, e.g., TR000_1_2 represents bond between TR000_1 and TR000_2"

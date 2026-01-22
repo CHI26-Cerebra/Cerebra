@@ -1,0 +1,2504 @@
+{
+    "sql_statements": [
+        {
+            "sql": "SELECT COUNT(id_restaurant) FROM generalinfo WHERE review < 3;",
+            "filename": "query_1592.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of restaurants with a review rating below 3.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count restaurants",
+                    "alias": [
+                        "number of restaurants",
+                        "restaurant count"
+                    ],
+                    "description": "count of restaurants = Count(id_restaurant).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "low review rating",
+                    "alias": [
+                        "review below 3",
+                        "poor review",
+                        "rating less than 3"
+                    ],
+                    "description": "\"low review rating\" refers to review < 3.",
+                    "type": "condition",
+                    "sql_substring": "review < 3"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT food_type FROM generalinfo WHERE review = (SELECT MAX(review) FROM generalinfo) LIMIT 4;",
+            "filename": "query_1593.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the food types of the restaurants with the highest review ratings. Return up to 4 results.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "highest review",
+                    "alias": [
+                        "maximum review",
+                        "top review",
+                        "best review"
+                    ],
+                    "description": "\"review = (SELECT MAX(review) FROM generalinfo)\" refers to filtering restaurants where the review rating equals the highest review value in the generalinfo table.",
+                    "type": "condition",
+                    "sql_substring": "review = (SELECT MAX(review) FROM generalinfo)"
+                },
+                {
+                    "idx": 1,
+                    "name": "limit output",
+                    "alias": [
+                        "top 4",
+                        "output limit"
+                    ],
+                    "description": "Consider only 4 records in the final result, limiting the number of returned rows to 4.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 4"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(id_restaurant) FROM generalinfo WHERE food_type = 'mediterranean' AND city = 'richmond';",
+            "filename": "query_1594.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of Mediterranean restaurants located in Richmond.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count restaurants",
+                    "alias": [
+                        "restaurant count",
+                        "number of restaurants"
+                    ],
+                    "description": "count of id_restaurant = Count(id_restaurant)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Mediterranean food type",
+                    "alias": [
+                        "mediterranean cuisine",
+                        "food type Mediterranean"
+                    ],
+                    "description": "\"Mediterranean\" refers to food_type = 'mediterranean'",
+                    "type": "condition",
+                    "sql_substring": "food_type = 'mediterranean'"
+                },
+                {
+                    "idx": 2,
+                    "name": "Richmond city",
+                    "alias": [
+                        "city Richmond",
+                        "located in Richmond"
+                    ],
+                    "description": "\"Richmond\" refers to city = 'richmond'",
+                    "type": "condition",
+                    "sql_substring": "city = 'richmond'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT city FROM geographic WHERE county = 'sonoma county';",
+            "filename": "query_1595.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the cities located in Sonoma County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "county filter",
+                    "alias": [
+                        "Sonoma County restriction",
+                        "county condition"
+                    ],
+                    "description": "\"county = 'sonoma county'\" refers to filtering the geographic table to include only rows where the county is Sonoma County.",
+                    "type": "condition",
+                    "sql_substring": "county = 'sonoma county'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT county FROM geographic WHERE region <> 'bay area';",
+            "filename": "query_1596.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the list of counties that are not located in the bay area region.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "not in bay area",
+                    "alias": [
+                        "outside bay area",
+                        "non-bay area"
+                    ],
+                    "description": "\"not in bay area\" refers to region <> 'bay area'.",
+                    "type": "condition",
+                    "sql_substring": "region <> 'bay area'"
+                },
+                {
+                    "idx": 1,
+                    "name": "distinct counties",
+                    "alias": [
+                        "unique counties",
+                        "deduplicated counties"
+                    ],
+                    "description": "Consider only distinct records in the output.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT city FROM geographic WHERE region = 'northern california';",
+            "filename": "query_1597.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the cities located in the northern California region.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "northern california region",
+                    "alias": [
+                        "northern CA",
+                        "region northern california",
+                        "norcal"
+                    ],
+                    "description": "\"northern california\" refers to region = 'northern california'.",
+                    "type": "condition",
+                    "sql_substring": "region = 'northern california'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT id_restaurant FROM location WHERE city = 'oakland' AND street_name = '11th street';",
+            "filename": "query_1598.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant IDs located in Oakland on 11th Street.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Oakland city",
+                    "alias": [
+                        "city Oakland",
+                        "Oakland"
+                    ],
+                    "description": "\"city = 'oakland'\" refers to filtering restaurants located in the city of Oakland.",
+                    "type": "condition",
+                    "sql_substring": "city = 'oakland'"
+                },
+                {
+                    "idx": 1,
+                    "name": "11th street",
+                    "alias": [
+                        "street 11th",
+                        "Eleventh street"
+                    ],
+                    "description": "\"street_name = '11th street'\" refers to filtering restaurants located on 11th Street.",
+                    "type": "condition",
+                    "sql_substring": "street_name = '11th street'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(id_restaurant) FROM location WHERE street_num = 871;",
+            "filename": "query_1599.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of restaurants located at street number 871.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "restaurant count",
+                    "alias": [
+                        "number of restaurants",
+                        "count of restaurants"
+                    ],
+                    "description": "restaurant count = Count(id_restaurant).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "street number filter",
+                    "alias": [
+                        "street_num condition",
+                        "specific street number"
+                    ],
+                    "description": "\"street number 871\" refers to street_num = 871.",
+                    "type": "condition",
+                    "sql_substring": "street_num = 871"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT id_restaurant FROM location WHERE City = 'san francisco' AND street_name = '9th avenue';",
+            "filename": "query_1600.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant IDs located in San Francisco on 9th Avenue.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "San Francisco",
+                    "alias": [
+                        "SF",
+                        "San Fran",
+                        "city of San Francisco"
+                    ],
+                    "description": "\"San Francisco\" refers to the condition City = 'san francisco', filtering restaurants located in this city.",
+                    "type": "condition",
+                    "sql_substring": "City = 'san francisco'"
+                },
+                {
+                    "idx": 1,
+                    "name": "9th Avenue",
+                    "alias": [
+                        "Ninth Avenue",
+                        "street 9th avenue"
+                    ],
+                    "description": "\"9th avenue\" refers to the condition street_name = '9th avenue', filtering restaurants located on this street.",
+                    "type": "condition",
+                    "sql_substring": "street_name = '9th avenue'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.food_type FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.street_name = 'adeline st' AND T2.city = 'berkeley';",
+            "filename": "query_1601.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the food types of restaurants located on Adeline Street in Berkeley.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street name filter",
+                    "alias": [
+                        "street filter",
+                        "specific street"
+                    ],
+                    "description": "\"T2.street_name = 'adeline st'\" refers to filtering restaurants located on Adeline Street.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'adeline st'"
+                },
+                {
+                    "idx": 1,
+                    "name": "city filter",
+                    "alias": [
+                        "location city",
+                        "city condition"
+                    ],
+                    "description": "\"T2.city = 'berkeley'\" refers to filtering restaurants located in the city of Berkeley.",
+                    "type": "condition",
+                    "sql_substring": "T2.city = 'berkeley'"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "general and location join",
+                        "info and address linkage"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.region FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.food_type <> 'african';",
+            "filename": "query_1602.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the distinct regions that have restaurants not serving African food.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "not African food",
+                    "alias": [
+                        "non-African cuisine",
+                        "excluding African food"
+                    ],
+                    "description": "\"not African food\" refers to food_type <> 'african'.",
+                    "type": "condition",
+                    "sql_substring": "T1.food_type <> 'african'"
+                },
+                {
+                    "idx": 1,
+                    "name": "join restaurant and geographic data",
+                    "alias": [
+                        "link generalinfo and geographic",
+                        "restaurant location join"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to obtain region information for each restaurant.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 2,
+                    "name": "distinct regions",
+                    "alias": [
+                        "unique regions",
+                        "deduplicated regions"
+                    ],
+                    "description": "Consider only distinct records in the output to avoid duplicate regions.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.county FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.label = 'a & w root beer';",
+            "filename": "query_1603.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the distinct counties where restaurants with the label 'a & w root beer' are located.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "label filter",
+                    "alias": [
+                        "restaurant label",
+                        "a & w root beer",
+                        "label condition"
+                    ],
+                    "description": "\"a & w root beer\" refers to T1.label = 'a & w root beer', filtering restaurants by their label.",
+                    "type": "condition",
+                    "sql_substring": "T1.label = 'a & w root beer'"
+                },
+                {
+                    "idx": 1,
+                    "name": "city join",
+                    "alias": [
+                        "geographic join",
+                        "restaurant location join",
+                        "city-based join"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to link restaurant information with geographic region data.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 2,
+                    "name": "distinct output",
+                    "alias": [
+                        "deduplicated result",
+                        "unique counties",
+                        "no duplicates"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate county entries in the result.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.street_name, T1.street_num FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.label = 'adelitas taqueria';",
+            "filename": "query_1604.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street name and street number of the restaurant named 'adelitas taqueria'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "restaurant label filter",
+                    "alias": [
+                        "restaurant name condition",
+                        "label equals adelitas taqueria"
+                    ],
+                    "description": "\"adelitas taqueria\" refers to T2.label = 'adelitas taqueria', used to filter restaurants by name.",
+                    "type": "condition",
+                    "sql_substring": "T2.label = 'adelitas taqueria'"
+                },
+                {
+                    "idx": 1,
+                    "name": "location generalinfo join",
+                    "alias": [
+                        "restaurant info join",
+                        "join location and generalinfo"
+                    ],
+                    "description": "Should inner join location and generalinfo ON id_restaurant to link physical address with restaurant metadata.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.food_type FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city WHERE T3.County = 'san mateo county' AND T1.street_name = 'alpine rd' AND T1.street_num = 3140;",
+            "filename": "query_1605.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the food types of restaurants located at 3140 Alpine Road in San Mateo County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "county filter",
+                    "alias": [
+                        "San Mateo County",
+                        "county condition"
+                    ],
+                    "description": "\"San Mateo County\" refers to T3.County = 'san mateo county'.",
+                    "type": "condition",
+                    "sql_substring": "T3.County = 'san mateo county'"
+                },
+                {
+                    "idx": 1,
+                    "name": "street name filter",
+                    "alias": [
+                        "Alpine Road",
+                        "street condition"
+                    ],
+                    "description": "\"alpine rd\" refers to T1.street_name = 'alpine rd'.",
+                    "type": "condition",
+                    "sql_substring": "T1.street_name = 'alpine rd'"
+                },
+                {
+                    "idx": 2,
+                    "name": "street number filter",
+                    "alias": [
+                        "3140",
+                        "street number condition"
+                    ],
+                    "description": "The street number 3140 refers to T1.street_num = 3140.",
+                    "type": "condition",
+                    "sql_substring": "T1.street_num = 3140"
+                },
+                {
+                    "idx": 3,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "join restaurant tables",
+                        "triple table join"
+                    ],
+                    "description": "Should inner join location, generalinfo, and geographic ON id_restaurant and city to link restaurant details with geographic regions.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.street_name FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.city = 'san francisco' AND T2.food_type = 'seafood' AND NOT street_name IS NULL;",
+            "filename": "query_1606.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names of seafood restaurants located in San Francisco.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "San Francisco city filter",
+                    "alias": [
+                        "San Francisco",
+                        "city San Francisco",
+                        "location in San Francisco"
+                    ],
+                    "description": "\"San Francisco\" refers to T1.city = 'san francisco', filtering restaurants located in the city of San Francisco.",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'san francisco'"
+                },
+                {
+                    "idx": 1,
+                    "name": "seafood food type",
+                    "alias": [
+                        "seafood restaurant",
+                        "food type seafood",
+                        "cuisine seafood"
+                    ],
+                    "description": "\"seafood\" refers to T2.food_type = 'seafood', filtering restaurants that serve seafood cuisine.",
+                    "type": "condition",
+                    "sql_substring": "T2.food_type = 'seafood'"
+                },
+                {
+                    "idx": 2,
+                    "name": "non-null street name",
+                    "alias": [
+                        "street name not null",
+                        "has street name",
+                        "street name present"
+                    ],
+                    "description": "The condition NOT street_name IS NULL ensures that only restaurants with a valid street name are included.",
+                    "type": "condition",
+                    "sql_substring": "street_name IS NULL"
+                },
+                {
+                    "idx": 3,
+                    "name": "location generalinfo join",
+                    "alias": [
+                        "restaurant info join",
+                        "location and general info connection",
+                        "join on restaurant id"
+                    ],
+                    "description": "Should inner join location and generalinfo ON id_restaurant to combine restaurant location details with their general information such as food type and review.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.county FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.label <> 'bakers square restaurant & pie shop';",
+            "filename": "query_1607.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the distinct counties that contain restaurants other than 'bakers square restaurant & pie shop'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "exclude bakers square restaurant",
+                    "alias": [
+                        "not bakers square",
+                        "other than bakers square",
+                        "excluding specific restaurant"
+                    ],
+                    "description": "\"T1.label <> 'bakers square restaurant & pie shop'\" refers to filtering out restaurants with the label 'bakers square restaurant & pie shop'.",
+                    "type": "condition",
+                    "sql_substring": "T1.label <> 'bakers square restaurant & pie shop'"
+                },
+                {
+                    "idx": 1,
+                    "name": "join generalinfo and geographic",
+                    "alias": [
+                        "link restaurant and geographic data",
+                        "connect by city"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to obtain county information for each restaurant.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 2,
+                    "name": "distinct counties",
+                    "alias": [
+                        "unique counties",
+                        "deduplicated counties"
+                    ],
+                    "description": "Consider only distinct records in the output to avoid duplicate counties.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(DISTINCT T2.county) FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.street_name = 'appian way';",
+            "filename": "query_1608.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of distinct counties that contain a restaurant located on 'Appian Way'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "county count",
+                    "alias": [
+                        "number of counties",
+                        "distinct county count"
+                    ],
+                    "description": "county count = Count(DISTINCT T2.county)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(DISTINCT T2.county)"
+                },
+                {
+                    "idx": 1,
+                    "name": "street name filter",
+                    "alias": [
+                        "Appian Way filter",
+                        "street filter"
+                    ],
+                    "description": "\"Appian Way\" refers to T1.street_name = 'appian way'",
+                    "type": "condition",
+                    "sql_substring": "T1.street_name = 'appian way'"
+                },
+                {
+                    "idx": 2,
+                    "name": "location geographic join",
+                    "alias": [
+                        "city join",
+                        "restaurant county lookup"
+                    ],
+                    "description": "Should inner join location and geographic ON city to obtain county information for each restaurant",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.review FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.street_name = 'atlantic ave';",
+            "filename": "query_1609.sql",
+            "db_id": "restaurant",
+            "nl_description": "Retrieve the review ratings of restaurants located on Atlantic Avenue.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street name filter",
+                    "alias": [
+                        "Atlantic Avenue",
+                        "street filter",
+                        "location by street"
+                    ],
+                    "description": "\"T2.street_name = 'atlantic ave'\" refers to filtering restaurants where the street name is 'atlantic ave'.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'atlantic ave'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "generalinfo location join",
+                        "restaurant details join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to obtain full location details for each restaurant.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.id_restaurant FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T2.county = 'contra costa county';",
+            "filename": "query_1610.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant IDs located in cities that belong to Contra Costa County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "county filter",
+                    "alias": [
+                        "Contra Costa County",
+                        "county condition",
+                        "filter by county"
+                    ],
+                    "description": "\"T2.county = 'contra costa county'\" refers to filtering records where the county is Contra Costa County.",
+                    "type": "condition",
+                    "sql_substring": "T2.county = 'contra costa county'"
+                },
+                {
+                    "idx": 1,
+                    "name": "location geographic join",
+                    "alias": [
+                        "city join",
+                        "join location and geographic",
+                        "restaurant city mapping"
+                    ],
+                    "description": "Should inner join location and geographic ON city to link restaurants with their geographic county and region information.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.id_restaurant, T1.label FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T2.county = 'yolo county';",
+            "filename": "query_1611.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant IDs and labels of restaurants located in cities within Yolo County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Yolo County filter",
+                    "alias": [
+                        "county is Yolo",
+                        "located in Yolo County"
+                    ],
+                    "description": "\"Yolo County\" refers to T2.county = 'yolo county'.",
+                    "type": "condition",
+                    "sql_substring": "T2.county = 'yolo county'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant and geographic join",
+                    "alias": [
+                        "join generalinfo and geographic",
+                        "link restaurant to county"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to obtain county information for each restaurant.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.label FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.street_name = 'drive' AND T1.food_type <> 'american' AND T2.city = 'san rafael';",
+            "filename": "query_1612.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants located on a street named 'drive' in the city of San Rafael that do not serve American food.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street name drive",
+                    "alias": [
+                        "drive street",
+                        "street named drive"
+                    ],
+                    "description": "\"street name drive\" refers to T2.street_name = 'drive'.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'drive'"
+                },
+                {
+                    "idx": 1,
+                    "name": "not American food",
+                    "alias": [
+                        "non American food",
+                        "food type not American"
+                    ],
+                    "description": "\"not American food\" refers to T1.food_type <> 'american'.",
+                    "type": "condition",
+                    "sql_substring": "T1.food_type <> 'american'"
+                },
+                {
+                    "idx": 2,
+                    "name": "city San Rafael",
+                    "alias": [
+                        "in San Rafael",
+                        "located in San Rafael"
+                    ],
+                    "description": "\"city San Rafael\" refers to T2.city = 'san rafael'.",
+                    "type": "condition",
+                    "sql_substring": "T2.city = 'san rafael'"
+                },
+                {
+                    "idx": 3,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "generalinfo location join",
+                        "join generalinfo and location"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.street_name FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.city = 'san francisco' AND T1.review = 1.7;",
+            "filename": "query_1613.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names of restaurants located in San Francisco that have a review rating of exactly 1.7.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "city filter",
+                    "alias": [
+                        "location condition",
+                        "city condition"
+                    ],
+                    "description": "\"San Francisco\" refers to T1.city = 'san francisco'.",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'san francisco'"
+                },
+                {
+                    "idx": 1,
+                    "name": "review filter",
+                    "alias": [
+                        "rating condition",
+                        "review condition"
+                    ],
+                    "description": "review rating of exactly 1.7 refers to T1.review = 1.7.",
+                    "type": "condition",
+                    "sql_substring": "T1.review = 1.7"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "general and location join",
+                        "info and address join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street addresses.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.label FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.street_name = 'avenida de las pulgas' AND T2.city = 'menlo park' ORDER BY review LIMIT 1;",
+            "filename": "query_1614.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the label of the restaurant located on 'avenida de las pulgas' in Menlo Park with the highest review rating.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street name",
+                    "alias": [
+                        "street",
+                        "road name",
+                        "address street"
+                    ],
+                    "description": "\"avenida de las pulgas\" refers to the street_name in the location table where the restaurant is situated.",
+                    "type": "condition",
+                    "sql_substring": "T1.street_name = 'avenida de las pulgas'"
+                },
+                {
+                    "idx": 1,
+                    "name": "city",
+                    "alias": [
+                        "location city",
+                        "urban area"
+                    ],
+                    "description": "\"menlo park\" refers to the city in the generalinfo table to filter restaurants located in that city.",
+                    "type": "condition",
+                    "sql_substring": "T2.city = 'menlo park'"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant information join",
+                    "alias": [
+                        "location and general info join",
+                        "restaurant data merge"
+                    ],
+                    "description": "Should inner join location and generalinfo ON id_restaurant to combine restaurant location details with their general information such as label and review.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                },
+                {
+                    "idx": 3,
+                    "name": "review order",
+                    "alias": [
+                        "rating sort",
+                        "sort by review"
+                    ],
+                    "description": "Consider records ordered by review in descending order to prioritize the highest-rated restaurant.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY review"
+                },
+                {
+                    "idx": 4,
+                    "name": "limit result",
+                    "alias": [
+                        "top result",
+                        "single output"
+                    ],
+                    "description": "Consider only 1 record to return the top restaurant based on the review rating.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.street_name FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city WHERE T2.label = 'good heavens' AND T3.county = 'tuolumne county';",
+            "filename": "query_1615.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names of restaurants labeled 'good heavens' located in Tuolumne County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "label filter",
+                    "alias": [
+                        "restaurant label",
+                        "label condition"
+                    ],
+                    "description": "\"label = 'good heavens'\" refers to filtering restaurants whose label is exactly 'good heavens'.",
+                    "type": "condition",
+                    "sql_substring": "T2.label = 'good heavens'"
+                },
+                {
+                    "idx": 1,
+                    "name": "county filter",
+                    "alias": [
+                        "county condition",
+                        "located in county"
+                    ],
+                    "description": "\"county = 'tuolumne county'\" refers to filtering cities that belong to Tuolumne County.",
+                    "type": "condition",
+                    "sql_substring": "T3.county = 'tuolumne county'"
+                },
+                {
+                    "idx": 2,
+                    "name": "join restaurant tables",
+                    "alias": [
+                        "table join",
+                        "restaurant data integration"
+                    ],
+                    "description": "Should inner join location, generalinfo, and geographic ON id_restaurant and city to link restaurant locations with their labels and county information.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T1.street_num FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.label = 'aux delices vietnamese restaurant';",
+            "filename": "query_1616.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the distinct street numbers of the restaurant named 'aux delices vietnamese restaurant'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "restaurant name",
+                    "alias": [
+                        "label",
+                        "restaurant label",
+                        "name"
+                    ],
+                    "description": "\"aux delices vietnamese restaurant\" refers to the specific restaurant identified by T2.label = 'aux delices vietnamese restaurant'.",
+                    "type": "condition",
+                    "sql_substring": "T2.label = 'aux delices vietnamese restaurant'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "location join",
+                        "restaurant info join"
+                    ],
+                    "description": "Should inner join location and generalinfo ON id_restaurant to link street information with restaurant details.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                },
+                {
+                    "idx": 2,
+                    "name": "distinct output",
+                    "alias": [
+                        "deduplicated",
+                        "unique values"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate street numbers in the result.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.id_restaurant FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T2.county = 'marin county';",
+            "filename": "query_1617.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant IDs located in Marin County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "county filter",
+                    "alias": [
+                        "Marin County condition",
+                        "location by county"
+                    ],
+                    "description": "\"Marin county\" refers to T2.county = 'marin county'.",
+                    "type": "condition",
+                    "sql_substring": "T2.county = 'marin county'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant and geographic join",
+                    "alias": [
+                        "generalinfo geographic join",
+                        "city-based join"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to link restaurant information with geographic region data.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.region FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.food_type = 'pizza' AND T2.region <> 'unknown';",
+            "filename": "query_1618.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the distinct regions that have at least one pizza restaurant, excluding regions labeled as unknown.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "pizza restaurant",
+                    "alias": [
+                        "food type pizza",
+                        "pizzeria"
+                    ],
+                    "description": "\"pizza restaurant\" refers to food_type = 'pizza' in the generalinfo table.",
+                    "type": "condition",
+                    "sql_substring": "T1.food_type = 'pizza'"
+                },
+                {
+                    "idx": 1,
+                    "name": "unknown region",
+                    "alias": [
+                        "region unknown",
+                        "undefined region"
+                    ],
+                    "description": "\"unknown region\" refers to region = 'unknown'; excluding it means T2.region <> 'unknown'.",
+                    "type": "condition",
+                    "sql_substring": "T2.region <> 'unknown'"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant region",
+                    "alias": [
+                        "region by city",
+                        "geographic region"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to obtain the region of each restaurant.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 3,
+                    "name": "distinct region",
+                    "alias": [
+                        "unique region",
+                        "deduplicated region"
+                    ],
+                    "description": "Consider only distinct records in the output to avoid duplicate regions.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT AVG(T2.review) FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T1.county = 'santa cruz county';",
+            "filename": "query_1619.sql",
+            "db_id": "restaurant",
+            "nl_description": "Calculate the average review rating of restaurants located in cities within Santa Cruz County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "average review",
+                    "alias": [
+                        "mean review",
+                        "average rating",
+                        "mean rating"
+                    ],
+                    "description": "average review = AVG(T2.review)",
+                    "type": "calculation",
+                    "sql_substring": "AVG(T2.review)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Santa Cruz County",
+                    "alias": [
+                        "santa cruz county",
+                        "county filter",
+                        "county condition"
+                    ],
+                    "description": "\"Santa Cruz County\" refers to T1.county = 'santa cruz county'",
+                    "type": "condition",
+                    "sql_substring": "T1.county = 'santa cruz county'"
+                },
+                {
+                    "idx": 2,
+                    "name": "city join",
+                    "alias": [
+                        "geographic generalinfo join",
+                        "join on city",
+                        "restaurant city location"
+                    ],
+                    "description": "Should inner join geographic and generalinfo ON city to link restaurant reviews with their geographic county information.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(IIF(T2.food_type = 'mexican', 1, 0)) AS REAL) * 100 / COUNT(T2.id_restaurant) FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T1.county = 'monterey county';",
+            "filename": "query_1620.sql",
+            "db_id": "restaurant",
+            "nl_description": "Calculate the percentage of Mexican restaurants among all restaurants located in cities within Monterey County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of Mexican restaurants",
+                    "alias": [
+                        "Mexican restaurant proportion",
+                        "fraction of Mexican food places",
+                        "Mexican cuisine share"
+                    ],
+                    "description": "percentage of Mexican restaurants = Divide(Sum(1 for each restaurant where food_type = 'mexican'), Count(all restaurants)) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(IIF(T2.food_type = 'mexican', 1, 0)) AS REAL) * 100 / COUNT(T2.id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Monterey County",
+                    "alias": [
+                        "monterey county filter",
+                        "county condition",
+                        "located in Monterey County"
+                    ],
+                    "description": "\"Monterey County\" refers to T1.county = 'monterey county', used to filter cities within this county",
+                    "type": "condition",
+                    "sql_substring": "T1.county = 'monterey county'"
+                },
+                {
+                    "idx": 2,
+                    "name": "join geographic and generalinfo",
+                    "alias": [
+                        "link city data",
+                        "connect restaurant and location info"
+                    ],
+                    "description": "Should inner join geographic and generalinfo ON city to connect restaurant details with their geographic regions",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(IIF(T1.street_name = '11th st', 1, 0)) AS REAL) * 100 / COUNT(T1.id_restaurant) FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T2.County = 'alameda county';",
+            "filename": "query_1621.sql",
+            "db_id": "restaurant",
+            "nl_description": "Calculate the percentage of restaurants located on '11th st' among all restaurants in Alameda County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of restaurants on 11th st",
+                    "alias": [
+                        "proportion of 11th st restaurants",
+                        "11th st restaurant ratio",
+                        "fraction of restaurants on 11th st"
+                    ],
+                    "description": "percentage of restaurants on 11th st = Divide(Count(restaurants where street_name = '11th st'), Total Count(restaurants)) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(IIF(T1.street_name = '11th st', 1, 0)) AS REAL) * 100 / COUNT(T1.id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Alameda County",
+                    "alias": [
+                        "alameda county filter",
+                        "county is alameda"
+                    ],
+                    "description": "\"Alameda County\" refers to T2.County = 'alameda county', used to filter cities located in Alameda County",
+                    "type": "condition",
+                    "sql_substring": "T2.County = 'alameda county'"
+                },
+                {
+                    "idx": 2,
+                    "name": "location and geographic join",
+                    "alias": [
+                        "restaurant location join",
+                        "city-based join"
+                    ],
+                    "description": "Should inner join location and geographic ON city to link restaurant addresses with county and region information",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT label FROM generalinfo WHERE food_type = 'european';",
+            "filename": "query_1622.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants that serve European cuisine.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "European food type",
+                    "alias": [
+                        "european cuisine",
+                        "food type european"
+                    ],
+                    "description": "\"European food type\" refers to food_type = 'european'.",
+                    "type": "condition",
+                    "sql_substring": "food_type = 'european'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT city FROM geographic WHERE region = 'northern california';",
+            "filename": "query_1623.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the cities located in the northern California region.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "northern california region",
+                    "alias": [
+                        "region northern california",
+                        "northern CA",
+                        "North California"
+                    ],
+                    "description": "\"northern california\" refers to the condition region = 'northern california', used to filter cities in the geographic table located in that region.",
+                    "type": "condition",
+                    "sql_substring": "region = 'northern california'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT label FROM generalinfo WHERE food_type = '24 hour diner';",
+            "filename": "query_1624.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants that are 24-hour diners.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "food type",
+                    "alias": [
+                        "cuisine type",
+                        "restaurant type"
+                    ],
+                    "description": "\"24 hour diner\" refers to food_type = '24 hour diner'.",
+                    "type": "condition",
+                    "sql_substring": "food_type = '24 hour diner'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT city FROM geographic WHERE county = 'unknown' AND region = 'unknown' LIMIT 5;",
+            "filename": "query_1625.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find cities where both the county and region information are unknown. Return up to 5 such cities.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "unknown county",
+                    "alias": [
+                        "county unknown",
+                        "missing county"
+                    ],
+                    "description": "\"county = 'unknown'\" refers to filtering records where the county information is marked as 'unknown'.",
+                    "type": "condition",
+                    "sql_substring": "county = 'unknown'"
+                },
+                {
+                    "idx": 1,
+                    "name": "unknown region",
+                    "alias": [
+                        "region unknown",
+                        "missing region"
+                    ],
+                    "description": "\"region = 'unknown'\" refers to filtering records where the region information is marked as 'unknown'.",
+                    "type": "condition",
+                    "sql_substring": "region = 'unknown'"
+                },
+                {
+                    "idx": 2,
+                    "name": "limit output",
+                    "alias": [
+                        "limit 5",
+                        "top 5 results"
+                    ],
+                    "description": "Consider only 5 records in the output.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 5"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT county, region FROM geographic WHERE city = 'Davis';",
+            "filename": "query_1626.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the county and region for the city of Davis.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "city filter",
+                    "alias": [
+                        "location filter",
+                        "city condition"
+                    ],
+                    "description": "\"city = 'Davis'\" refers to filtering the geographic table to only include rows where the city is Davis.",
+                    "type": "condition",
+                    "sql_substring": "city = 'Davis'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT street_name FROM location WHERE city = 'Clayton';",
+            "filename": "query_1627.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names of restaurants located in the city of Clayton.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "city filter",
+                    "alias": [
+                        "location filter",
+                        "city condition"
+                    ],
+                    "description": "\"city = 'Clayton'\" refers to filtering restaurants where the city is Clayton.",
+                    "type": "condition",
+                    "sql_substring": "city = 'Clayton'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT id_restaurant, label FROM generalinfo WHERE city = 'San Francisco' AND review = (SELECT MAX(review) FROM generalinfo WHERE city = 'San Francisco');",
+            "filename": "query_1628.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant ID and label of the highest-reviewed restaurant in San Francisco.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "San Francisco city filter",
+                    "alias": [
+                        "San Francisco filter",
+                        "city filter",
+                        "location in San Francisco"
+                    ],
+                    "description": "\"city = 'San Francisco'\" refers to filtering restaurants located in the city of San Francisco.",
+                    "type": "condition",
+                    "sql_substring": "city = 'San Francisco'"
+                },
+                {
+                    "idx": 1,
+                    "name": "highest review rating",
+                    "alias": [
+                        "maximum review",
+                        "top review",
+                        "best review"
+                    ],
+                    "description": "\"review = (SELECT MAX(review) FROM generalinfo WHERE city = 'San Francisco')\" refers to selecting the restaurant with the highest review score among those in San Francisco.",
+                    "type": "condition",
+                    "sql_substring": "review = (SELECT MAX(review) FROM generalinfo WHERE city = 'San Francisco')"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(id_restaurant) FROM generalinfo WHERE food_type = 'american' AND city = 'carmel' AND review = (SELECT MIN(review) FROM generalinfo WHERE food_type = 'american' AND city = 'carmel');",
+            "filename": "query_1629.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of American restaurants in Carmel that have the lowest review rating among all American restaurants in the same city.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count restaurants",
+                    "alias": [
+                        "number of restaurants",
+                        "restaurant count"
+                    ],
+                    "description": "Calculation: count of id_restaurant = Count(id_restaurant).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "American food type",
+                    "alias": [
+                        "american cuisine",
+                        "food type american"
+                    ],
+                    "description": "\"American\" refers to food_type = 'american'.",
+                    "type": "condition",
+                    "sql_substring": "food_type = 'american'"
+                },
+                {
+                    "idx": 2,
+                    "name": "Carmel city",
+                    "alias": [
+                        "city Carmel",
+                        "located in Carmel"
+                    ],
+                    "description": "\"Carmel\" refers to city = 'carmel'.",
+                    "type": "condition",
+                    "sql_substring": "city = 'carmel'"
+                },
+                {
+                    "idx": 3,
+                    "name": "lowest review rating",
+                    "alias": [
+                        "minimum review",
+                        "worst review"
+                    ],
+                    "description": "\"Lowest review rating\" refers to review = (SELECT MIN(review) FROM generalinfo WHERE food_type = 'american' AND city = 'carmel').",
+                    "type": "condition",
+                    "sql_substring": "review = (SELECT MIN(review) FROM generalinfo WHERE food_type = 'american' AND city = 'carmel')"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(IIF(food_type = 'american food', 1, 0)) AS REAL) * 100 / COUNT(id_restaurant) FROM generalinfo WHERE city = 'dublin';",
+            "filename": "query_1630.sql",
+            "db_id": "restaurant",
+            "nl_description": "Calculate the percentage of restaurants serving American food among all restaurants in Dublin.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "american food percentage",
+                    "alias": [
+                        "percentage of American restaurants",
+                        "proportion of American food",
+                        "American cuisine share"
+                    ],
+                    "description": "american food percentage = Divide(Sum where food_type = 'american food'), Count(id_restaurant)) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(IIF(food_type = 'american food', 1, 0)) AS REAL) * 100 / COUNT(id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "city filter",
+                    "alias": [
+                        "location condition",
+                        "Dublin restriction"
+                    ],
+                    "description": "\"city = 'dublin'\" refers to filtering restaurants located in the city of Dublin",
+                    "type": "condition",
+                    "sql_substring": "city = 'dublin'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.street_num, T2.street_name, T1.city FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.label = 'Albert''s Café';",
+            "filename": "query_1631.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street number, street name, and city for the restaurant labeled 'Albert's Café'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "restaurant label",
+                    "alias": [
+                        "label",
+                        "restaurant name",
+                        "cafe name"
+                    ],
+                    "description": "\"Albert's Café\" refers to the restaurant with label = 'Albert''s Café' in the generalinfo table.",
+                    "type": "condition",
+                    "sql_substring": "T1.label = 'Albert''s Café'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "join generalinfo and location",
+                        "restaurant info linkage",
+                        "id-based join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.id_restaurant FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.city = 'Oakland' AND T2.street_name = '19th St';",
+            "filename": "query_1632.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant IDs located in Oakland on 19th Street.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Oakland city",
+                    "alias": [
+                        "city Oakland",
+                        "Oakland"
+                    ],
+                    "description": "\"Oakland\" refers to T1.city = 'Oakland', filtering restaurants located in the city of Oakland.",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'Oakland'"
+                },
+                {
+                    "idx": 1,
+                    "name": "19th Street",
+                    "alias": [
+                        "street 19th St",
+                        "19th St"
+                    ],
+                    "description": "\"19th St\" refers to T2.street_name = '19th St', filtering restaurants located on 19th Street.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = '19th St'"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "general and location join",
+                        "info and address join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.food_type FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.street_num = 106 AND T2.street_name = 'e 25th ave';",
+            "filename": "query_1633.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the food types of restaurants located at 106 E 25th Ave.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street number",
+                    "alias": [
+                        "street num",
+                        "address number"
+                    ],
+                    "description": "\"T2.street_num = 106\" refers to filtering restaurants where the street number is exactly 106.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_num = 106"
+                },
+                {
+                    "idx": 1,
+                    "name": "street name",
+                    "alias": [
+                        "street",
+                        "street address"
+                    ],
+                    "description": "\"T2.street_name = 'e 25th ave'\" refers to filtering restaurants located on the street named 'e 25th ave'.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'e 25th ave'"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "general and location join",
+                        "id_restaurant join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.label FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city WHERE T3.region = 'unknown' LIMIT 3;",
+            "filename": "query_1634.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants located in regions marked as 'unknown', using information from location, general info, and geographic data.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "unknown region",
+                    "alias": [
+                        "region unknown",
+                        "undefined region"
+                    ],
+                    "description": "\"unknown region\" refers to T3.region = 'unknown', filtering cities whose region is not specified.",
+                    "type": "condition",
+                    "sql_substring": "T3.region = 'unknown'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "join restaurant tables",
+                        "link restaurant data"
+                    ],
+                    "description": "Should inner join location, generalinfo, and geographic ON id_restaurant and city to connect restaurant details with their geographic regions.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant INNER JOIN geographic AS T3 ON T2.city = T3.city"
+                },
+                {
+                    "idx": 2,
+                    "name": "limit output",
+                    "alias": [
+                        "output limit",
+                        "restrict results"
+                    ],
+                    "description": "Consider only 3 records in the output, limiting the result to the first 3 matching restaurants.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 3"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.label FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T2.street_num = 104 AND T1.city = 'campbell' AND T2.street_name = 'san tomas aquino road';",
+            "filename": "query_1635.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants located at 104 San Tomas Aquino Road in Campbell.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street number",
+                    "alias": [
+                        "street num",
+                        "building number"
+                    ],
+                    "description": "\"T2.street_num = 104\" refers to the street number being exactly 104.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_num = 104"
+                },
+                {
+                    "idx": 1,
+                    "name": "city",
+                    "alias": [
+                        "town",
+                        "location city"
+                    ],
+                    "description": "\"T1.city = 'campbell'\" refers to the city being Campbell.",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'campbell'"
+                },
+                {
+                    "idx": 2,
+                    "name": "street name",
+                    "alias": [
+                        "street",
+                        "road name"
+                    ],
+                    "description": "\"T2.street_name = 'san tomas aquino road'\" refers to the street name being San Tomas Aquino Road.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'san tomas aquino road'"
+                },
+                {
+                    "idx": 3,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "generalinfo location join",
+                        "restaurant info join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to combine restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.id_restaurant) FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.food_type = 'thai' AND T1.city = 'albany' AND T2.street_name = 'san pablo ave';",
+            "filename": "query_1636.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of Thai restaurants located in Albany on San Pablo Avenue.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count of restaurants",
+                    "alias": [
+                        "restaurant count",
+                        "number of restaurants"
+                    ],
+                    "description": "count of restaurants = Count(id_restaurant)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Thai food type",
+                    "alias": [
+                        "food type Thai",
+                        "cuisine is Thai"
+                    ],
+                    "description": "\"Thai\" refers to T1.food_type = 'thai'",
+                    "type": "condition",
+                    "sql_substring": "T1.food_type = 'thai'"
+                },
+                {
+                    "idx": 2,
+                    "name": "Albany city",
+                    "alias": [
+                        "city is Albany",
+                        "located in Albany"
+                    ],
+                    "description": "\"Albany\" refers to T1.city = 'albany'",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'albany'"
+                },
+                {
+                    "idx": 3,
+                    "name": "San Pablo Avenue",
+                    "alias": [
+                        "street is San Pablo Ave",
+                        "on San Pablo Avenue"
+                    ],
+                    "description": "\"San Pablo Avenue\" refers to T2.street_name = 'san pablo ave'",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'san pablo ave'"
+                },
+                {
+                    "idx": 4,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "generalinfo and location join",
+                        "join on id_restaurant"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street addresses",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.county, T1.region, T2.label FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T2.label = 'plearn-thai cuisine';",
+            "filename": "query_1637.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the county and region of the city where the restaurant labeled 'plearn-thai cuisine' is located, along with the restaurant's label.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "label filter",
+                    "alias": [
+                        "restaurant label condition",
+                        "label equals plearn-thai cuisine"
+                    ],
+                    "description": "\"label = 'plearn-thai cuisine'\" refers to filtering restaurants where the label is exactly 'plearn-thai cuisine'.",
+                    "type": "condition",
+                    "sql_substring": "T2.label = 'plearn-thai cuisine'"
+                },
+                {
+                    "idx": 1,
+                    "name": "geographic generalinfo join",
+                    "alias": [
+                        "city-based join",
+                        "join on city"
+                    ],
+                    "description": "Should inner join geographic and generalinfo ON city to link restaurant information with geographic region and county data.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.label FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T1.region = 'lake tahoe' AND T1.county = 'el dorado county';",
+            "filename": "query_1638.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants located in the Lake Tahoe region within El Dorado County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "lake tahoe region",
+                    "alias": [
+                        "region lake tahoe",
+                        "Lake Tahoe"
+                    ],
+                    "description": "\"lake tahoe\" refers to T1.region = 'lake tahoe', filtering cities located in the Lake Tahoe region.",
+                    "type": "condition",
+                    "sql_substring": "T1.region = 'lake tahoe'"
+                },
+                {
+                    "idx": 1,
+                    "name": "el dorado county",
+                    "alias": [
+                        "El Dorado",
+                        "county el dorado"
+                    ],
+                    "description": "\"el dorado county\" refers to T1.county = 'el dorado county', filtering cities within El Dorado County.",
+                    "type": "condition",
+                    "sql_substring": "T1.county = 'el dorado county'"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant city join",
+                    "alias": [
+                        "join on city",
+                        "city-based join"
+                    ],
+                    "description": "Should inner join geographic and generalinfo ON city to link restaurant information with geographic region and county data.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.county, T2.region FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.street_name = 'E. El Camino Real';",
+            "filename": "query_1639.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the distinct counties and regions where restaurants are located on the street named 'E. El Camino Real'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street name filter",
+                    "alias": [
+                        "E. El Camino Real",
+                        "street filter",
+                        "location by street"
+                    ],
+                    "description": "\"E. El Camino Real\" refers to the condition where T1.street_name equals 'E. El Camino Real'.",
+                    "type": "condition",
+                    "sql_substring": "T1.street_name = 'E. El Camino Real'"
+                },
+                {
+                    "idx": 1,
+                    "name": "location geographic join",
+                    "alias": [
+                        "restaurant location region join",
+                        "city-based join",
+                        "location to geographic link"
+                    ],
+                    "description": "Should inner join location and geographic ON city to obtain county and region information for each restaurant location.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 2,
+                    "name": "distinct output",
+                    "alias": [
+                        "deduplicated result",
+                        "unique records"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate county and region combinations in the output.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.id_restaurant FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.city = 'berkeley' AND T2.street_name = 'shattuck ave' AND T1.food_type = 'Indian restaurant' ORDER BY T1.review LIMIT 1;",
+            "filename": "query_1640.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the restaurant ID of the highest-reviewed Indian restaurant located in Berkeley on Shattuck Avenue.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Berkeley city",
+                    "alias": [
+                        "Berkeley",
+                        "city Berkeley",
+                        "Berkeley location"
+                    ],
+                    "description": "\"T1.city = 'berkeley'\" refers to filtering restaurants located in the city of Berkeley.",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'berkeley'"
+                },
+                {
+                    "idx": 1,
+                    "name": "Shattuck Avenue",
+                    "alias": [
+                        "shattuck ave",
+                        "Shattuck street",
+                        "Shattuck"
+                    ],
+                    "description": "\"T2.street_name = 'shattuck ave'\" refers to filtering restaurants located on Shattuck Avenue.",
+                    "type": "condition",
+                    "sql_substring": "T2.street_name = 'shattuck ave'"
+                },
+                {
+                    "idx": 2,
+                    "name": "Indian restaurant",
+                    "alias": [
+                        "Indian food",
+                        "Indian cuisine",
+                        "Indian"
+                    ],
+                    "description": "\"T1.food_type = 'Indian restaurant'\" refers to filtering restaurants that serve Indian cuisine.",
+                    "type": "condition",
+                    "sql_substring": "T1.food_type = 'Indian restaurant'"
+                },
+                {
+                    "idx": 3,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "general and location join",
+                        "restaurant info join",
+                        "generalinfo location join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to combine restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                },
+                {
+                    "idx": 4,
+                    "name": "order by review",
+                    "alias": [
+                        "sort by review",
+                        "review ranking",
+                        "highest review first"
+                    ],
+                    "description": "Consider records ordered by review in descending order (highest review first).",
+                    "type": "output",
+                    "sql_substring": "ORDER BY T1.review"
+                },
+                {
+                    "idx": 5,
+                    "name": "limit to one",
+                    "alias": [
+                        "top result",
+                        "only one",
+                        "single result"
+                    ],
+                    "description": "Consider only 1 distinct record, i.e., the top-ranked restaurant after sorting.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(IIF(T2.review > 4, 1, 0)) AS REAL) * 100 / COUNT(T2.id_restaurant) FROM geographic AS T1 RIGHT JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T1.region = 'bay area';",
+            "filename": "query_1641.sql",
+            "db_id": "restaurant",
+            "nl_description": "Calculate the percentage of restaurants with a review rating greater than 4 in the bay area region.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of highly rated restaurants",
+                    "alias": [
+                        "high review percentage",
+                        "restaurants with review > 4",
+                        "top-rated restaurant proportion"
+                    ],
+                    "description": "percentage of highly rated restaurants = Divide(Sum of restaurants where review > 4, Total count of restaurants) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(IIF(T2.review > 4, 1, 0)) AS REAL) * 100 / COUNT(T2.id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "bay area region",
+                    "alias": [
+                        "bay area",
+                        "region filter",
+                        "bay area location"
+                    ],
+                    "description": "\"bay area\" refers to the condition T1.region = 'bay area', filtering cities located in the bay area region",
+                    "type": "condition",
+                    "sql_substring": "T1.region = 'bay area'"
+                },
+                {
+                    "idx": 2,
+                    "name": "join geographic and generalinfo",
+                    "alias": [
+                        "geographic to generalinfo join",
+                        "city-based join",
+                        "restaurant location join"
+                    ],
+                    "description": "Should right join geographic and generalinfo ON city to include all restaurants in generalinfo, even if their city lacks geographic data",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 RIGHT JOIN generalinfo AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT city FROM geographic WHERE county = 'san mateo county';",
+            "filename": "query_1642.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the cities located in San Mateo County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "San Mateo County",
+                    "alias": [
+                        "san mateo",
+                        "county San Mateo",
+                        "San Mateo region"
+                    ],
+                    "description": "\"county = 'san mateo county'\" refers to filtering cities that belong to San Mateo County.",
+                    "type": "condition",
+                    "sql_substring": "county = 'san mateo county'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(id_restaurant) AS cnt FROM generalinfo WHERE review > 4;",
+            "filename": "query_1643.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of restaurants that have a review rating greater than 4.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count of restaurants",
+                    "alias": [
+                        "restaurant count",
+                        "number of restaurants"
+                    ],
+                    "description": "cnt = Count(id_restaurant)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(id_restaurant) AS cnt"
+                },
+                {
+                    "idx": 1,
+                    "name": "high review rating",
+                    "alias": [
+                        "review greater than 4",
+                        "rating above 4"
+                    ],
+                    "description": "\"high review rating\" refers to review > 4",
+                    "type": "condition",
+                    "sql_substring": "review > 4"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT street_name FROM location GROUP BY street_name ORDER BY COUNT(street_name) DESC LIMIT 1;",
+            "filename": "query_1644.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street name with the most restaurants.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "restaurant count",
+                    "alias": [
+                        "number of restaurants",
+                        "count of restaurants"
+                    ],
+                    "description": "restaurant count = Count(street_name)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(street_name)"
+                },
+                {
+                    "idx": 1,
+                    "name": "street name",
+                    "alias": [
+                        "street",
+                        "road name"
+                    ],
+                    "description": "Should consider street_name when aggregating restaurant count.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY street_name"
+                },
+                {
+                    "idx": 2,
+                    "name": "descending order",
+                    "alias": [
+                        "sort descending",
+                        "order by highest first"
+                    ],
+                    "description": "Consider records in descending order of restaurant count.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(street_name) DESC"
+                },
+                {
+                    "idx": 3,
+                    "name": "top result",
+                    "alias": [
+                        "limit 1",
+                        "only one result"
+                    ],
+                    "description": "Consider only 1 distinct record.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT label FROM generalinfo WHERE food_type = 'chicken' ORDER BY review DESC LIMIT 1;",
+            "filename": "query_1645.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the label of the restaurant that serves chicken and has the highest review rating.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "chicken food type",
+                    "alias": [
+                        "chicken restaurant",
+                        "food type chicken",
+                        "serves chicken"
+                    ],
+                    "description": "\"chicken\" refers to food_type = 'chicken', filtering restaurants that serve chicken.",
+                    "type": "condition",
+                    "sql_substring": "food_type = 'chicken'"
+                },
+                {
+                    "idx": 1,
+                    "name": "highest review",
+                    "alias": [
+                        "top review",
+                        "review descending",
+                        "order by review"
+                    ],
+                    "description": "Consider records ordered by review in descending order to prioritize the highest-rated restaurants.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY review DESC"
+                },
+                {
+                    "idx": 2,
+                    "name": "limit to one",
+                    "alias": [
+                        "top result",
+                        "only one",
+                        "single result"
+                    ],
+                    "description": "Consider only 1 distinct record, returning the top-ranked restaurant based on review.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT county FROM geographic WHERE city = 'el cerrito';",
+            "filename": "query_1646.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the county where the city is El Cerrito.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "city filter",
+                    "alias": [
+                        "filter by city",
+                        "city condition",
+                        "location filter"
+                    ],
+                    "description": "\"city = 'el cerrito'\" refers to filtering records where the city is exactly 'el cerrito'.",
+                    "type": "condition",
+                    "sql_substring": "city = 'el cerrito'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(id_restaurant) FROM location WHERE street_name = 'irving';",
+            "filename": "query_1647.sql",
+            "db_id": "restaurant",
+            "nl_description": "Count the number of restaurants located on Irving Street.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count restaurants",
+                    "alias": [
+                        "number of restaurants",
+                        "restaurant count"
+                    ],
+                    "description": "count of id_restaurant = Count(id_restaurant).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "street name filter",
+                    "alias": [
+                        "on Irving Street",
+                        "street name condition"
+                    ],
+                    "description": "\"street_name = 'irving'\" refers to filtering records where the street name is 'irving'.",
+                    "type": "condition",
+                    "sql_substring": "street_name = 'irving'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.label FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T2.county = 'marin county';",
+            "filename": "query_1648.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the labels of restaurants located in cities that belong to Marin County.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "county filter",
+                    "alias": [
+                        "Marin County restriction",
+                        "geographic county condition"
+                    ],
+                    "description": "\"Marin county\" refers to T2.county = 'marin county'.",
+                    "type": "condition",
+                    "sql_substring": "T2.county = 'marin county'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant and geographic join",
+                    "alias": [
+                        "generalinfo geographic join",
+                        "city-based join"
+                    ],
+                    "description": "Should inner join generalinfo and geographic ON city to link restaurant information with geographic region details.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.street_name FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.label = 'peking duck restaurant';",
+            "filename": "query_1649.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names of restaurants labeled as 'peking duck restaurant'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "peking duck restaurant",
+                    "alias": [
+                        "Peking duck",
+                        "duck restaurant",
+                        "Chinese duck restaurant"
+                    ],
+                    "description": "\"peking duck restaurant\" refers to the label = 'peking duck restaurant' in the generalinfo table, used to filter restaurants by cuisine type.",
+                    "type": "condition",
+                    "sql_substring": "T1.label = 'peking duck restaurant'"
+                },
+                {
+                    "idx": 1,
+                    "name": "restaurant location join",
+                    "alias": [
+                        "general and location join",
+                        "restaurant info join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to link restaurant details with their street-level location information.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.street_name FROM geographic AS T1 INNER JOIN location AS T2 ON T1.city = T2.city WHERE T1.county = 'alameda county' GROUP BY T2.street_name HAVING COUNT(T2.id_restaurant) > 10;",
+            "filename": "query_1650.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names in Alameda County that have more than 10 restaurants.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Alameda County",
+                    "alias": [
+                        "alameda",
+                        "county filter",
+                        "location in alameda"
+                    ],
+                    "description": "\"Alameda County\" refers to T1.county = 'alameda county', filtering only cities located in Alameda County.",
+                    "type": "condition",
+                    "sql_substring": "T1.county = 'alameda county'"
+                },
+                {
+                    "idx": 1,
+                    "name": "more than 10 restaurants",
+                    "alias": [
+                        "high restaurant count",
+                        "over 10 restaurants",
+                        "restaurant density"
+                    ],
+                    "description": "\"more than 10 restaurants\" refers to COUNT(T2.id_restaurant) > 10, ensuring only streets with more than 10 associated restaurants are included.",
+                    "type": "condition",
+                    "sql_substring": "COUNT(T2.id_restaurant) > 10"
+                },
+                {
+                    "idx": 2,
+                    "name": "street name grouping",
+                    "alias": [
+                        "group by street",
+                        "street level",
+                        "per street"
+                    ],
+                    "description": "Should consider T2.street_name when aggregating the number of restaurants to identify counts per street.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.street_name"
+                },
+                {
+                    "idx": 3,
+                    "name": "geographic and location join",
+                    "alias": [
+                        "city join",
+                        "link geographic and location",
+                        "join on city"
+                    ],
+                    "description": "Should inner join geographic and location ON city to connect restaurant locations with their corresponding county and region information.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN location AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T1.region FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T2.food_type = 'greek';",
+            "filename": "query_1651.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the regions that have at least one Greek restaurant.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Greek restaurant",
+                    "alias": [
+                        "greek food",
+                        "Greek cuisine",
+                        "Greek dining"
+                    ],
+                    "description": "\"Greek restaurant\" refers to food_type = 'greek'.",
+                    "type": "condition",
+                    "sql_substring": "T2.food_type = 'greek'"
+                },
+                {
+                    "idx": 1,
+                    "name": "region and restaurant connection",
+                    "alias": [
+                        "city-based join",
+                        "geographic linkage",
+                        "location matching"
+                    ],
+                    "description": "Should inner join geographic and generalinfo ON city to link restaurants to their corresponding regions.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 2,
+                    "name": "distinct regions",
+                    "alias": [
+                        "unique regions",
+                        "deduplicated regions"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate regions in the output.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.street_name FROM geographic AS T1 INNER JOIN location AS T2 ON T1.city = T2.city WHERE T1.region = 'unknown';",
+            "filename": "query_1652.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street names of restaurants located in cities that belong to the region labeled as 'unknown'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "region unknown",
+                    "alias": [
+                        "unknown region",
+                        "region not specified"
+                    ],
+                    "description": "\"region = 'unknown'\" refers to filtering cities where the region information is missing or unspecified.",
+                    "type": "condition",
+                    "sql_substring": "T1.region = 'unknown'"
+                },
+                {
+                    "idx": 1,
+                    "name": "join geographic and location",
+                    "alias": [
+                        "geographic location join",
+                        "city-based join"
+                    ],
+                    "description": "Should inner join geographic and location ON city to link city-level geographic information with restaurant location details.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN location AS T2 ON T1.city = T2.city"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.review FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.street_name = 'murray ave' AND T1.street_num = 8440;",
+            "filename": "query_1653.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the review ratings of the restaurant located at 8440 Murray Ave.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "street name",
+                    "alias": [
+                        "street",
+                        "road name"
+                    ],
+                    "description": "\"murray ave\" refers to the street name filter applied to the street_name column in the location table.",
+                    "type": "condition",
+                    "sql_substring": "T1.street_name = 'murray ave'"
+                },
+                {
+                    "idx": 1,
+                    "name": "street number",
+                    "alias": [
+                        "street num",
+                        "house number"
+                    ],
+                    "description": "\"8440\" refers to the street number filter applied to the street_num column in the location table.",
+                    "type": "condition",
+                    "sql_substring": "T1.street_num = 8440"
+                },
+                {
+                    "idx": 2,
+                    "name": "restaurant info join",
+                    "alias": [
+                        "general info join",
+                        "location and review join"
+                    ],
+                    "description": "Should inner join location and generalinfo ON id_restaurant to obtain restaurant review information based on location details.",
+                    "type": "relation",
+                    "sql_substring": "FROM location AS T1 INNER JOIN generalinfo AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.food_type FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T1.county = 'Monterey' GROUP BY T2.food_type ORDER BY COUNT(T2.food_type) DESC LIMIT 1;",
+            "filename": "query_1654.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the most common food type among restaurants located in cities within Monterey county.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count food type",
+                    "alias": [
+                        "number of restaurants by cuisine",
+                        "restaurant count per food type"
+                    ],
+                    "description": "count(food_type) = Count the number of restaurants for each food_type.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T2.food_type)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Monterey county filter",
+                    "alias": [
+                        "county is Monterey",
+                        "located in Monterey"
+                    ],
+                    "description": "\"Monterey\" refers to T1.county = 'Monterey', filtering cities that belong to Monterey county.",
+                    "type": "condition",
+                    "sql_substring": "T1.county = 'Monterey'"
+                },
+                {
+                    "idx": 2,
+                    "name": "group by food type",
+                    "alias": [
+                        "cuisine grouping",
+                        "aggregate by food type"
+                    ],
+                    "description": "Should consider food_type when aggregating count of restaurants.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.food_type"
+                },
+                {
+                    "idx": 3,
+                    "name": "join geographic and generalinfo",
+                    "alias": [
+                        "link restaurant to geographic data",
+                        "connect city across tables"
+                    ],
+                    "description": "Should inner join geographic and generalinfo ON city to link restaurant information with geographic region details.",
+                    "type": "relation",
+                    "sql_substring": "FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city"
+                },
+                {
+                    "idx": 4,
+                    "name": "order by popularity",
+                    "alias": [
+                        "sort by frequency",
+                        "descending count order"
+                    ],
+                    "description": "Consider records ordered by count of food_type in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(T2.food_type) DESC"
+                },
+                {
+                    "idx": 5,
+                    "name": "limit to one result",
+                    "alias": [
+                        "top one",
+                        "only most frequent"
+                    ],
+                    "description": "Consider only 1 distinct record, returning the single most common food type.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.street_name FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant WHERE T1.city = 'san francisco' AND T1.food_type = 'burgers' GROUP BY T2.street_name ORDER BY COUNT(T2.id_restaurant) DESC LIMIT 1;",
+            "filename": "query_1655.sql",
+            "db_id": "restaurant",
+            "nl_description": "Find the street name in San Francisco with the most burger restaurants.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count of restaurants",
+                    "alias": [
+                        "number of restaurants",
+                        "restaurant count"
+                    ],
+                    "description": "count of restaurants = Count(id_restaurant)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T2.id_restaurant)"
+                },
+                {
+                    "idx": 1,
+                    "name": "city filter",
+                    "alias": [
+                        "location in San Francisco",
+                        "San Francisco only"
+                    ],
+                    "description": "\"San Francisco\" refers to T1.city = 'san francisco'",
+                    "type": "condition",
+                    "sql_substring": "T1.city = 'san francisco'"
+                },
+                {
+                    "idx": 2,
+                    "name": "food type filter",
+                    "alias": [
+                        "burgers only",
+                        "cuisine is burgers"
+                    ],
+                    "description": "\"burgers\" refers to T1.food_type = 'burgers'",
+                    "type": "condition",
+                    "sql_substring": "T1.food_type = 'burgers'"
+                },
+                {
+                    "idx": 3,
+                    "name": "group by street name",
+                    "alias": [
+                        "per street",
+                        "street level"
+                    ],
+                    "description": "Should consider street_name when aggregating the count of restaurants.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.street_name"
+                },
+                {
+                    "idx": 4,
+                    "name": "join restaurant info with location",
+                    "alias": [
+                        "link generalinfo and location",
+                        "restaurant to address join"
+                    ],
+                    "description": "Should inner join generalinfo and location ON id_restaurant to connect restaurant details with their street addresses.",
+                    "type": "relation",
+                    "sql_substring": "FROM generalinfo AS T1 INNER JOIN location AS T2 ON T1.id_restaurant = T2.id_restaurant"
+                },
+                {
+                    "idx": 5,
+                    "name": "order by restaurant count descending",
+                    "alias": [
+                        "most restaurants first",
+                        "descending count"
+                    ],
+                    "description": "Consider records ordered by count of restaurants in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(T2.id_restaurant) DESC"
+                },
+                {
+                    "idx": 6,
+                    "name": "limit to one result",
+                    "alias": [
+                        "top result only",
+                        "single output"
+                    ],
+                    "description": "Consider only 1 distinct record.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        }
+    ]
+}

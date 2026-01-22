@@ -1,0 +1,80 @@
+.data-table {
+  width: auto;
+  min-width: 50%;
+  max-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+}
+
+.data-table thead {
+  position: sticky;
+  top: 0;
+  background-color: #f4f4f4;
+  z-index: 1;
+}
+
+.data-table thead tr {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table th {
+  padding: 6px 16px;
+  min-width: 160px;
+  text-align: center;
+  font-family: var(--common-font-family);
+  font-weight: 700;
+  font-size: 16px;
+  color: #333;
+  background-color: #e0e0e0;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.data-table td {
+  padding: 4px 16px;
+  min-width: 160px;
+  font-weight: 400;
+  font-size: 16px;
+  font-family: var(--common-font-family);
+  vertical-align: middle;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 奇数行 - 白色背景 */
+.data-table tbody tr:nth-child(odd) td {
+  background-color: #fff;
+}
+
+/* 偶数行 - 灰色背景 */
+.data-table tbody tr:nth-child(even) td {
+  background-color: var(--common-background);
+}
+
+.data-table tbody tr:hover td {
+  background-color: #f0f0f0;
+}
+
+/* 合并后order+limit的淡色行样式 */
+.data-table tbody tr.dimmed-row td {
+  color: rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .data-table {
+    font-size: 12px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 4px;
+  }
+}

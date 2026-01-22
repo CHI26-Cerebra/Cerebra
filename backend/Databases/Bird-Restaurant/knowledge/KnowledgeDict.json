@@ -1,0 +1,3930 @@
+{
+    "sentence_lv": {
+        "Count the number of restaurants with a review rating below 3.": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the food types of the restaurants with the highest review ratings. Return up to 4 results.": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of Mediterranean restaurants located in Richmond.": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the cities located in Sonoma County.": [
+            {
+                "filename": "query_1595.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the list of counties that are not located in the bay area region.": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the cities located in the northern California region.": [
+            {
+                "filename": "query_1597.sql",
+                "cncpt_idx": -1
+            },
+            {
+                "filename": "query_1623.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant IDs located in Oakland on 11th Street.": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of restaurants located at street number 871.": [
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant IDs located in San Francisco on 9th Avenue.": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the food types of restaurants located on Adeline Street in Berkeley.": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the distinct regions that have restaurants not serving African food.": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the distinct counties where restaurants with the label 'a & w root beer' are located.": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street name and street number of the restaurant named 'adelitas taqueria'.": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the food types of restaurants located at 3140 Alpine Road in San Mateo County.": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names of seafood restaurants located in San Francisco.": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the distinct counties that contain restaurants other than 'bakers square restaurant & pie shop'.": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of distinct counties that contain a restaurant located on 'Appian Way'.": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Retrieve the review ratings of restaurants located on Atlantic Avenue.": [
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant IDs located in cities that belong to Contra Costa County.": [
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant IDs and labels of restaurants located in cities within Yolo County.": [
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants located on a street named 'drive' in the city of San Rafael that do not serve American food.": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names of restaurants located in San Francisco that have a review rating of exactly 1.7.": [
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the label of the restaurant located on 'avenida de las pulgas' in Menlo Park with the highest review rating.": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names of restaurants labeled 'good heavens' located in Tuolumne County.": [
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the distinct street numbers of the restaurant named 'aux delices vietnamese restaurant'.": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant IDs located in Marin County.": [
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the distinct regions that have at least one pizza restaurant, excluding regions labeled as unknown.": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Calculate the average review rating of restaurants located in cities within Santa Cruz County.": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Calculate the percentage of Mexican restaurants among all restaurants located in cities within Monterey County.": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Calculate the percentage of restaurants located on '11th st' among all restaurants in Alameda County.": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants that serve European cuisine.": [
+            {
+                "filename": "query_1622.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants that are 24-hour diners.": [
+            {
+                "filename": "query_1624.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find cities where both the county and region information are unknown. Return up to 5 such cities.": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the county and region for the city of Davis.": [
+            {
+                "filename": "query_1626.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names of restaurants located in the city of Clayton.": [
+            {
+                "filename": "query_1627.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant ID and label of the highest-reviewed restaurant in San Francisco.": [
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of American restaurants in Carmel that have the lowest review rating among all American restaurants in the same city.": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Calculate the percentage of restaurants serving American food among all restaurants in Dublin.": [
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street number, street name, and city for the restaurant labeled 'Albert's Café'.": [
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant IDs located in Oakland on 19th Street.": [
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the food types of restaurants located at 106 E 25th Ave.": [
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants located in regions marked as 'unknown', using information from location, general info, and geographic data.": [
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants located at 104 San Tomas Aquino Road in Campbell.": [
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of Thai restaurants located in Albany on San Pablo Avenue.": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the county and region of the city where the restaurant labeled 'plearn-thai cuisine' is located, along with the restaurant's label.": [
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants located in the Lake Tahoe region within El Dorado County.": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the distinct counties and regions where restaurants are located on the street named 'E. El Camino Real'.": [
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the restaurant ID of the highest-reviewed Indian restaurant located in Berkeley on Shattuck Avenue.": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Calculate the percentage of restaurants with a review rating greater than 4 in the bay area region.": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the cities located in San Mateo County.": [
+            {
+                "filename": "query_1642.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of restaurants that have a review rating greater than 4.": [
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street name with the most restaurants.": [
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the label of the restaurant that serves chicken and has the highest review rating.": [
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the county where the city is El Cerrito.": [
+            {
+                "filename": "query_1646.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Count the number of restaurants located on Irving Street.": [
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the labels of restaurants located in cities that belong to Marin County.": [
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names of restaurants labeled as 'peking duck restaurant'.": [
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names in Alameda County that have more than 10 restaurants.": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the regions that have at least one Greek restaurant.": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street names of restaurants located in cities that belong to the region labeled as 'unknown'.": [
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the review ratings of the restaurant located at 8440 Murray Ave.": [
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the most common food type among restaurants located in cities within Monterey county.": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": -1
+            }
+        ],
+        "Find the street name in San Francisco with the most burger restaurants.": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": -1
+            }
+        ]
+    },
+    "sentence_lv_keys": [
+        "Count the number of restaurants with a review rating below 3.",
+        "Find the food types of the restaurants with the highest review ratings. Return up to 4 results.",
+        "Count the number of Mediterranean restaurants located in Richmond.",
+        "Find the cities located in Sonoma County.",
+        "Find the list of counties that are not located in the bay area region.",
+        "Find the cities located in the northern California region.",
+        "Find the restaurant IDs located in Oakland on 11th Street.",
+        "Count the number of restaurants located at street number 871.",
+        "Find the restaurant IDs located in San Francisco on 9th Avenue.",
+        "Find the food types of restaurants located on Adeline Street in Berkeley.",
+        "Find the distinct regions that have restaurants not serving African food.",
+        "Find the distinct counties where restaurants with the label 'a & w root beer' are located.",
+        "Find the street name and street number of the restaurant named 'adelitas taqueria'.",
+        "Find the food types of restaurants located at 3140 Alpine Road in San Mateo County.",
+        "Find the street names of seafood restaurants located in San Francisco.",
+        "Find the distinct counties that contain restaurants other than 'bakers square restaurant & pie shop'.",
+        "Count the number of distinct counties that contain a restaurant located on 'Appian Way'.",
+        "Retrieve the review ratings of restaurants located on Atlantic Avenue.",
+        "Find the restaurant IDs located in cities that belong to Contra Costa County.",
+        "Find the restaurant IDs and labels of restaurants located in cities within Yolo County.",
+        "Find the labels of restaurants located on a street named 'drive' in the city of San Rafael that do not serve American food.",
+        "Find the street names of restaurants located in San Francisco that have a review rating of exactly 1.7.",
+        "Find the label of the restaurant located on 'avenida de las pulgas' in Menlo Park with the highest review rating.",
+        "Find the street names of restaurants labeled 'good heavens' located in Tuolumne County.",
+        "Find the distinct street numbers of the restaurant named 'aux delices vietnamese restaurant'.",
+        "Find the restaurant IDs located in Marin County.",
+        "Find the distinct regions that have at least one pizza restaurant, excluding regions labeled as unknown.",
+        "Calculate the average review rating of restaurants located in cities within Santa Cruz County.",
+        "Calculate the percentage of Mexican restaurants among all restaurants located in cities within Monterey County.",
+        "Calculate the percentage of restaurants located on '11th st' among all restaurants in Alameda County.",
+        "Find the labels of restaurants that serve European cuisine.",
+        "Find the labels of restaurants that are 24-hour diners.",
+        "Find cities where both the county and region information are unknown. Return up to 5 such cities.",
+        "Find the county and region for the city of Davis.",
+        "Find the street names of restaurants located in the city of Clayton.",
+        "Find the restaurant ID and label of the highest-reviewed restaurant in San Francisco.",
+        "Count the number of American restaurants in Carmel that have the lowest review rating among all American restaurants in the same city.",
+        "Calculate the percentage of restaurants serving American food among all restaurants in Dublin.",
+        "Find the street number, street name, and city for the restaurant labeled 'Albert's Café'.",
+        "Find the restaurant IDs located in Oakland on 19th Street.",
+        "Find the food types of restaurants located at 106 E 25th Ave.",
+        "Find the labels of restaurants located in regions marked as 'unknown', using information from location, general info, and geographic data.",
+        "Find the labels of restaurants located at 104 San Tomas Aquino Road in Campbell.",
+        "Count the number of Thai restaurants located in Albany on San Pablo Avenue.",
+        "Find the county and region of the city where the restaurant labeled 'plearn-thai cuisine' is located, along with the restaurant's label.",
+        "Find the labels of restaurants located in the Lake Tahoe region within El Dorado County.",
+        "Find the distinct counties and regions where restaurants are located on the street named 'E. El Camino Real'.",
+        "Find the restaurant ID of the highest-reviewed Indian restaurant located in Berkeley on Shattuck Avenue.",
+        "Calculate the percentage of restaurants with a review rating greater than 4 in the bay area region.",
+        "Find the cities located in San Mateo County.",
+        "Count the number of restaurants that have a review rating greater than 4.",
+        "Find the street name with the most restaurants.",
+        "Find the label of the restaurant that serves chicken and has the highest review rating.",
+        "Find the county where the city is El Cerrito.",
+        "Count the number of restaurants located on Irving Street.",
+        "Find the labels of restaurants located in cities that belong to Marin County.",
+        "Find the street names of restaurants labeled as 'peking duck restaurant'.",
+        "Find the street names in Alameda County that have more than 10 restaurants.",
+        "Find the regions that have at least one Greek restaurant.",
+        "Find the street names of restaurants located in cities that belong to the region labeled as 'unknown'.",
+        "Find the review ratings of the restaurant located at 8440 Murray Ave.",
+        "Find the most common food type among restaurants located in cities within Monterey county.",
+        "Find the street name in San Francisco with the most burger restaurants."
+    ],
+    "phrase_lv": {
+        "count restaurants": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "number of restaurants": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant count": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "low review rating": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "review below 3": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "poor review": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "rating less than 3": [
+            {
+                "filename": "query_1592.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "highest review": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "maximum review": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "top review": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "best review": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "limit output": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "top 4": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "output limit": [
+            {
+                "filename": "query_1593.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Mediterranean food type": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "mediterranean cuisine": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "food type Mediterranean": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Richmond city": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "city Richmond": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "located in Richmond": [
+            {
+                "filename": "query_1594.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "county filter": [
+            {
+                "filename": "query_1595.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Sonoma County restriction": [
+            {
+                "filename": "query_1595.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "county condition": [
+            {
+                "filename": "query_1595.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "not in bay area": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "outside bay area": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "non-bay area": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "distinct counties": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "unique counties": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "deduplicated counties": [
+            {
+                "filename": "query_1596.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "northern california region": [
+            {
+                "filename": "query_1597.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1623.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "northern CA": [
+            {
+                "filename": "query_1597.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1623.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "region northern california": [
+            {
+                "filename": "query_1597.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1623.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "norcal": [
+            {
+                "filename": "query_1597.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Oakland city": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city Oakland": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Oakland": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "11th street": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street 11th": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Eleventh street": [
+            {
+                "filename": "query_1598.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "count of restaurants": [
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "street number filter": [
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "street_num condition": [
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "specific street number": [
+            {
+                "filename": "query_1599.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "San Francisco": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "SF": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "San Fran": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city of San Francisco": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "9th Avenue": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Ninth Avenue": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street 9th avenue": [
+            {
+                "filename": "query_1600.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street name filter": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street filter": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "specific street": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city filter": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1626.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1627.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1646.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "location city": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "city condition": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1626.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1627.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1646.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant location join": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 4
+            },
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "general and location join": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "info and address linkage": [
+            {
+                "filename": "query_1601.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "not African food": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "non-African cuisine": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "excluding African food": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "join restaurant and geographic data": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "link generalinfo and geographic": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "distinct regions": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "unique regions": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "deduplicated regions": [
+            {
+                "filename": "query_1602.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "label filter": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant label": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "a & w root beer": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "label condition": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city join": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "geographic join": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "city-based join": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "distinct output": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "deduplicated result": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "no duplicates": [
+            {
+                "filename": "query_1603.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "restaurant label filter": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant name condition": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "label equals adelitas taqueria": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "location generalinfo join": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "restaurant info join": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "join location and generalinfo": [
+            {
+                "filename": "query_1604.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "San Mateo County": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1642.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Alpine Road": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street condition": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "3140": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "street number condition": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "join restaurant tables": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "triple table join": [
+            {
+                "filename": "query_1605.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "San Francisco city filter": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city San Francisco": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "location in San Francisco": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "seafood food type": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "seafood restaurant": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "food type seafood": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "cuisine seafood": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "non-null street name": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "street name not null": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "has street name": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "street name present": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "location and general info connection": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "join on restaurant id": [
+            {
+                "filename": "query_1606.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "exclude bakers square restaurant": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "not bakers square": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "other than bakers square": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "excluding specific restaurant": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "join generalinfo and geographic": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "link restaurant and geographic data": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "connect by city": [
+            {
+                "filename": "query_1607.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "county count": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "number of counties": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "distinct county count": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Appian Way filter": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "location geographic join": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "restaurant county lookup": [
+            {
+                "filename": "query_1608.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Atlantic Avenue": [
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "location by street": [
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "generalinfo location join": [
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "restaurant details join": [
+            {
+                "filename": "query_1609.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Contra Costa County": [
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "filter by county": [
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "join location and geographic": [
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "restaurant city mapping": [
+            {
+                "filename": "query_1610.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Yolo County filter": [
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "county is Yolo": [
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "located in Yolo County": [
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant and geographic join": [
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "link restaurant to county": [
+            {
+                "filename": "query_1611.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street name drive": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "drive street": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "street named drive": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "not American food": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "non American food": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "food type not American": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "city San Rafael": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "in San Rafael": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "located in San Rafael": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "join generalinfo and location": [
+            {
+                "filename": "query_1612.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "location condition": [
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "review filter": [
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "rating condition": [
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "review condition": [
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "info and address join": [
+            {
+                "filename": "query_1613.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "street name": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "street": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "road name": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "address street": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "urban area": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "restaurant information join": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "location and general info join": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "restaurant data merge": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "review order": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "rating sort": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "sort by review": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "limit result": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "top result": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 4
+            },
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 5
+            },
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 3
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "single output": [
+            {
+                "filename": "query_1614.sql",
+                "cncpt_idx": 4
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 6
+            }
+        ],
+        "located in county": [
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "table join": [
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "restaurant data integration": [
+            {
+                "filename": "query_1615.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "restaurant name": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "label": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "name": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "location join": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "deduplicated": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "unique values": [
+            {
+                "filename": "query_1616.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Marin County condition": [
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "location by county": [
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "generalinfo geographic join": [
+            {
+                "filename": "query_1617.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "pizza restaurant": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "food type pizza": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "pizzeria": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "unknown region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "region unknown": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "undefined region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "region by city": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "geographic region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "distinct region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "unique region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "deduplicated region": [
+            {
+                "filename": "query_1618.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "average review": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "mean review": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "average rating": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "mean rating": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Santa Cruz County": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "santa cruz county": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "geographic generalinfo join": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "join on city": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "restaurant city location": [
+            {
+                "filename": "query_1619.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "percentage of Mexican restaurants": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Mexican restaurant proportion": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "fraction of Mexican food places": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Mexican cuisine share": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Monterey County": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "monterey county filter": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "located in Monterey County": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "join geographic and generalinfo": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "link city data": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "connect restaurant and location info": [
+            {
+                "filename": "query_1620.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "percentage of restaurants on 11th st": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "proportion of 11th st restaurants": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "11th st restaurant ratio": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "fraction of restaurants on 11th st": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Alameda County": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 1
+            },
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "alameda county filter": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "county is alameda": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "location and geographic join": [
+            {
+                "filename": "query_1621.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "European food type": [
+            {
+                "filename": "query_1622.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "european cuisine": [
+            {
+                "filename": "query_1622.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "food type european": [
+            {
+                "filename": "query_1622.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "North California": [
+            {
+                "filename": "query_1623.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "food type": [
+            {
+                "filename": "query_1624.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "cuisine type": [
+            {
+                "filename": "query_1624.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant type": [
+            {
+                "filename": "query_1624.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "unknown county": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "county unknown": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "missing county": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "missing region": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "limit 5": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "top 5 results": [
+            {
+                "filename": "query_1625.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "location filter": [
+            {
+                "filename": "query_1626.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1627.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1646.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "San Francisco filter": [
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "highest review rating": [
+            {
+                "filename": "query_1628.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "American food type": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "american cuisine": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "food type american": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Carmel city": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "city Carmel": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "located in Carmel": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "lowest review rating": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "minimum review": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "worst review": [
+            {
+                "filename": "query_1629.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "american food percentage": [
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "percentage of American restaurants": [
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "proportion of American food": [
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "American cuisine share": [
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Dublin restriction": [
+            {
+                "filename": "query_1630.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "cafe name": [
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant info linkage": [
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "id-based join": [
+            {
+                "filename": "query_1631.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "19th Street": [
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street 19th St": [
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "19th St": [
+            {
+                "filename": "query_1632.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street number": [
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street num": [
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 0
+            },
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "address number": [
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "street address": [
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "id_restaurant join": [
+            {
+                "filename": "query_1633.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "link restaurant data": [
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "restrict results": [
+            {
+                "filename": "query_1634.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "building number": [
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "town": [
+            {
+                "filename": "query_1635.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Thai food type": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "food type Thai": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "cuisine is Thai": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Albany city": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "city is Albany": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "located in Albany": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "San Pablo Avenue": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "street is San Pablo Ave": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "on San Pablo Avenue": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "generalinfo and location join": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "join on id_restaurant": [
+            {
+                "filename": "query_1636.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "restaurant label condition": [
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "label equals plearn-thai cuisine": [
+            {
+                "filename": "query_1637.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "lake tahoe region": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "region lake tahoe": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Lake Tahoe": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "el dorado county": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "El Dorado": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "county el dorado": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "restaurant city join": [
+            {
+                "filename": "query_1638.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "E. El Camino Real": [
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant location region join": [
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "location to geographic link": [
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "unique records": [
+            {
+                "filename": "query_1639.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Berkeley city": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Berkeley": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "city Berkeley": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Berkeley location": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Shattuck Avenue": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "shattuck ave": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Shattuck street": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Shattuck": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Indian restaurant": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Indian food": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Indian cuisine": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "Indian": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "order by review": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 4
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "review ranking": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "highest review first": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "limit to one": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 5
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "only one": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 5
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "single result": [
+            {
+                "filename": "query_1640.sql",
+                "cncpt_idx": 5
+            },
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "percentage of highly rated restaurants": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "high review percentage": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurants with review > 4": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "top-rated restaurant proportion": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "bay area region": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "bay area": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "region filter": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "bay area location": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "geographic to generalinfo join": [
+            {
+                "filename": "query_1641.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "san mateo": [
+            {
+                "filename": "query_1642.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "county San Mateo": [
+            {
+                "filename": "query_1642.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "San Mateo region": [
+            {
+                "filename": "query_1642.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "high review rating": [
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "review greater than 4": [
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "rating above 4": [
+            {
+                "filename": "query_1643.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "descending order": [
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "sort descending": [
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "order by highest first": [
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "limit 1": [
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "only one result": [
+            {
+                "filename": "query_1644.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "chicken food type": [
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "chicken restaurant": [
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "food type chicken": [
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "serves chicken": [
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "review descending": [
+            {
+                "filename": "query_1645.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "filter by city": [
+            {
+                "filename": "query_1646.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "on Irving Street": [
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street name condition": [
+            {
+                "filename": "query_1647.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "Marin County restriction": [
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "geographic county condition": [
+            {
+                "filename": "query_1648.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "peking duck restaurant": [
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Peking duck": [
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "duck restaurant": [
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Chinese duck restaurant": [
+            {
+                "filename": "query_1649.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "alameda": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "location in alameda": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "more than 10 restaurants": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "high restaurant count": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "over 10 restaurants": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "restaurant density": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "street name grouping": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "group by street": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "street level": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "per street": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 2
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "geographic and location join": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "link geographic and location": [
+            {
+                "filename": "query_1650.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "Greek restaurant": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "greek food": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Greek cuisine": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Greek dining": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "region and restaurant connection": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "geographic linkage": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "location matching": [
+            {
+                "filename": "query_1651.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "region not specified": [
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "join geographic and location": [
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "geographic location join": [
+            {
+                "filename": "query_1652.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "house number": [
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "general info join": [
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "location and review join": [
+            {
+                "filename": "query_1653.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "count food type": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "number of restaurants by cuisine": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "restaurant count per food type": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 0
+            }
+        ],
+        "Monterey county filter": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "county is Monterey": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "located in Monterey": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "group by food type": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "cuisine grouping": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "aggregate by food type": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "link restaurant to geographic data": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "connect city across tables": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "order by popularity": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "sort by frequency": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "descending count order": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "limit to one result": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 5
+            },
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 6
+            }
+        ],
+        "top one": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 5
+            }
+        ],
+        "only most frequent": [
+            {
+                "filename": "query_1654.sql",
+                "cncpt_idx": 5
+            }
+        ],
+        "San Francisco only": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 1
+            }
+        ],
+        "food type filter": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "burgers only": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "cuisine is burgers": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 2
+            }
+        ],
+        "group by street name": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 3
+            }
+        ],
+        "join restaurant info with location": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "link generalinfo and location": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "restaurant to address join": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 4
+            }
+        ],
+        "order by restaurant count descending": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 5
+            }
+        ],
+        "most restaurants first": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 5
+            }
+        ],
+        "descending count": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 5
+            }
+        ],
+        "top result only": [
+            {
+                "filename": "query_1655.sql",
+                "cncpt_idx": 6
+            }
+        ]
+    },
+    "phrase_lv_keys": [
+        "count restaurants",
+        "number of restaurants",
+        "restaurant count",
+        "low review rating",
+        "review below 3",
+        "poor review",
+        "rating less than 3",
+        "highest review",
+        "maximum review",
+        "top review",
+        "best review",
+        "limit output",
+        "top 4",
+        "output limit",
+        "Mediterranean food type",
+        "mediterranean cuisine",
+        "food type Mediterranean",
+        "Richmond city",
+        "city Richmond",
+        "located in Richmond",
+        "county filter",
+        "Sonoma County restriction",
+        "county condition",
+        "not in bay area",
+        "outside bay area",
+        "non-bay area",
+        "distinct counties",
+        "unique counties",
+        "deduplicated counties",
+        "northern california region",
+        "northern CA",
+        "region northern california",
+        "norcal",
+        "Oakland city",
+        "city Oakland",
+        "Oakland",
+        "11th street",
+        "street 11th",
+        "Eleventh street",
+        "count of restaurants",
+        "street number filter",
+        "street_num condition",
+        "specific street number",
+        "San Francisco",
+        "SF",
+        "San Fran",
+        "city of San Francisco",
+        "9th Avenue",
+        "Ninth Avenue",
+        "street 9th avenue",
+        "street name filter",
+        "street filter",
+        "specific street",
+        "city filter",
+        "location city",
+        "city condition",
+        "restaurant location join",
+        "general and location join",
+        "info and address linkage",
+        "not African food",
+        "non-African cuisine",
+        "excluding African food",
+        "join restaurant and geographic data",
+        "link generalinfo and geographic",
+        "distinct regions",
+        "unique regions",
+        "deduplicated regions",
+        "label filter",
+        "restaurant label",
+        "a & w root beer",
+        "label condition",
+        "city join",
+        "geographic join",
+        "city-based join",
+        "distinct output",
+        "deduplicated result",
+        "no duplicates",
+        "restaurant label filter",
+        "restaurant name condition",
+        "label equals adelitas taqueria",
+        "location generalinfo join",
+        "restaurant info join",
+        "join location and generalinfo",
+        "San Mateo County",
+        "Alpine Road",
+        "street condition",
+        "3140",
+        "street number condition",
+        "join restaurant tables",
+        "triple table join",
+        "San Francisco city filter",
+        "city San Francisco",
+        "location in San Francisco",
+        "seafood food type",
+        "seafood restaurant",
+        "food type seafood",
+        "cuisine seafood",
+        "non-null street name",
+        "street name not null",
+        "has street name",
+        "street name present",
+        "location and general info connection",
+        "join on restaurant id",
+        "exclude bakers square restaurant",
+        "not bakers square",
+        "other than bakers square",
+        "excluding specific restaurant",
+        "join generalinfo and geographic",
+        "link restaurant and geographic data",
+        "connect by city",
+        "county count",
+        "number of counties",
+        "distinct county count",
+        "Appian Way filter",
+        "location geographic join",
+        "restaurant county lookup",
+        "Atlantic Avenue",
+        "location by street",
+        "generalinfo location join",
+        "restaurant details join",
+        "Contra Costa County",
+        "filter by county",
+        "join location and geographic",
+        "restaurant city mapping",
+        "Yolo County filter",
+        "county is Yolo",
+        "located in Yolo County",
+        "restaurant and geographic join",
+        "link restaurant to county",
+        "street name drive",
+        "drive street",
+        "street named drive",
+        "not American food",
+        "non American food",
+        "food type not American",
+        "city San Rafael",
+        "in San Rafael",
+        "located in San Rafael",
+        "join generalinfo and location",
+        "location condition",
+        "review filter",
+        "rating condition",
+        "review condition",
+        "info and address join",
+        "street name",
+        "street",
+        "road name",
+        "address street",
+        "city",
+        "urban area",
+        "restaurant information join",
+        "location and general info join",
+        "restaurant data merge",
+        "review order",
+        "rating sort",
+        "sort by review",
+        "limit result",
+        "top result",
+        "single output",
+        "located in county",
+        "table join",
+        "restaurant data integration",
+        "restaurant name",
+        "label",
+        "name",
+        "location join",
+        "deduplicated",
+        "unique values",
+        "Marin County condition",
+        "location by county",
+        "generalinfo geographic join",
+        "pizza restaurant",
+        "food type pizza",
+        "pizzeria",
+        "unknown region",
+        "region unknown",
+        "undefined region",
+        "restaurant region",
+        "region by city",
+        "geographic region",
+        "distinct region",
+        "unique region",
+        "deduplicated region",
+        "average review",
+        "mean review",
+        "average rating",
+        "mean rating",
+        "Santa Cruz County",
+        "santa cruz county",
+        "geographic generalinfo join",
+        "join on city",
+        "restaurant city location",
+        "percentage of Mexican restaurants",
+        "Mexican restaurant proportion",
+        "fraction of Mexican food places",
+        "Mexican cuisine share",
+        "Monterey County",
+        "monterey county filter",
+        "located in Monterey County",
+        "join geographic and generalinfo",
+        "link city data",
+        "connect restaurant and location info",
+        "percentage of restaurants on 11th st",
+        "proportion of 11th st restaurants",
+        "11th st restaurant ratio",
+        "fraction of restaurants on 11th st",
+        "Alameda County",
+        "alameda county filter",
+        "county is alameda",
+        "location and geographic join",
+        "European food type",
+        "european cuisine",
+        "food type european",
+        "North California",
+        "food type",
+        "cuisine type",
+        "restaurant type",
+        "unknown county",
+        "county unknown",
+        "missing county",
+        "missing region",
+        "limit 5",
+        "top 5 results",
+        "location filter",
+        "San Francisco filter",
+        "highest review rating",
+        "American food type",
+        "american cuisine",
+        "food type american",
+        "Carmel city",
+        "city Carmel",
+        "located in Carmel",
+        "lowest review rating",
+        "minimum review",
+        "worst review",
+        "american food percentage",
+        "percentage of American restaurants",
+        "proportion of American food",
+        "American cuisine share",
+        "Dublin restriction",
+        "cafe name",
+        "restaurant info linkage",
+        "id-based join",
+        "19th Street",
+        "street 19th St",
+        "19th St",
+        "street number",
+        "street num",
+        "address number",
+        "street address",
+        "id_restaurant join",
+        "link restaurant data",
+        "restrict results",
+        "building number",
+        "town",
+        "Thai food type",
+        "food type Thai",
+        "cuisine is Thai",
+        "Albany city",
+        "city is Albany",
+        "located in Albany",
+        "San Pablo Avenue",
+        "street is San Pablo Ave",
+        "on San Pablo Avenue",
+        "generalinfo and location join",
+        "join on id_restaurant",
+        "restaurant label condition",
+        "label equals plearn-thai cuisine",
+        "lake tahoe region",
+        "region lake tahoe",
+        "Lake Tahoe",
+        "el dorado county",
+        "El Dorado",
+        "county el dorado",
+        "restaurant city join",
+        "E. El Camino Real",
+        "restaurant location region join",
+        "location to geographic link",
+        "unique records",
+        "Berkeley city",
+        "Berkeley",
+        "city Berkeley",
+        "Berkeley location",
+        "Shattuck Avenue",
+        "shattuck ave",
+        "Shattuck street",
+        "Shattuck",
+        "Indian restaurant",
+        "Indian food",
+        "Indian cuisine",
+        "Indian",
+        "order by review",
+        "review ranking",
+        "highest review first",
+        "limit to one",
+        "only one",
+        "single result",
+        "percentage of highly rated restaurants",
+        "high review percentage",
+        "restaurants with review > 4",
+        "top-rated restaurant proportion",
+        "bay area region",
+        "bay area",
+        "region filter",
+        "bay area location",
+        "geographic to generalinfo join",
+        "san mateo",
+        "county San Mateo",
+        "San Mateo region",
+        "high review rating",
+        "review greater than 4",
+        "rating above 4",
+        "descending order",
+        "sort descending",
+        "order by highest first",
+        "limit 1",
+        "only one result",
+        "chicken food type",
+        "chicken restaurant",
+        "food type chicken",
+        "serves chicken",
+        "review descending",
+        "filter by city",
+        "on Irving Street",
+        "street name condition",
+        "Marin County restriction",
+        "geographic county condition",
+        "peking duck restaurant",
+        "Peking duck",
+        "duck restaurant",
+        "Chinese duck restaurant",
+        "alameda",
+        "location in alameda",
+        "more than 10 restaurants",
+        "high restaurant count",
+        "over 10 restaurants",
+        "restaurant density",
+        "street name grouping",
+        "group by street",
+        "street level",
+        "per street",
+        "geographic and location join",
+        "link geographic and location",
+        "Greek restaurant",
+        "greek food",
+        "Greek cuisine",
+        "Greek dining",
+        "region and restaurant connection",
+        "geographic linkage",
+        "location matching",
+        "region not specified",
+        "join geographic and location",
+        "geographic location join",
+        "house number",
+        "general info join",
+        "location and review join",
+        "count food type",
+        "number of restaurants by cuisine",
+        "restaurant count per food type",
+        "Monterey county filter",
+        "county is Monterey",
+        "located in Monterey",
+        "group by food type",
+        "cuisine grouping",
+        "aggregate by food type",
+        "link restaurant to geographic data",
+        "connect city across tables",
+        "order by popularity",
+        "sort by frequency",
+        "descending count order",
+        "limit to one result",
+        "top one",
+        "only most frequent",
+        "San Francisco only",
+        "food type filter",
+        "burgers only",
+        "cuisine is burgers",
+        "group by street name",
+        "join restaurant info with location",
+        "link generalinfo and location",
+        "restaurant to address join",
+        "order by restaurant count descending",
+        "most restaurants first",
+        "descending count",
+        "top result only"
+    ]
+}

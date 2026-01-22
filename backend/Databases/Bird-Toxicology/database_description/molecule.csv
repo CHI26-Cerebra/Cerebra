@@ -1,0 +1,3 @@
+original_column_name,column_description,value_description
+molecule_id,Unique identifier for a molecule,"Alphanumeric ID starting with 'TR' followed by digits, e.g., TR000, TR001"
+label,Indicates carcinogenicity classification of the molecule,"'+' indicates carcinogenic, '-' indicates non-carcinogenic"

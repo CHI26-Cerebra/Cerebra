@@ -1,0 +1,4 @@
+original_column_name,column_description,value_description
+atom_id,Unique identifier for an atom within a molecule,"Format is molecule_id followed by an underscore and a number (e.g., TR000_1)"
+molecule_id,Identifier for the molecule to which the atom belongs,"Alphanumeric code representing a specific molecule (e.g., TR000)"
+element,Chemical element symbol of the atom,"Lowercase chemical symbols such as 'c' for carbon, 'h' for hydrogen, 'o' for oxygen, 's' for sulfur, 'cl' for chlorine"

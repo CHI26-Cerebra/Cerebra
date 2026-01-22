@@ -1,0 +1,4 @@
+original_column_name,column_description,value_description
+bond_id,Unique identifier for a bond between two atoms in a molecule,"Format is molecule_id followed by two numeric indices (e.g., TR000_1_2), indicating the two atoms involved in the bond"
+molecule_id,Identifier for the molecule to which the bond belongs,"Prefix format like TR followed by three digits (e.g., TR000, TR001)"
+bond_type,Chemical bond type between two atoms,"Symbols: '-' for single bond, '=' for double bond, '#' for triple bond; null indicate undefined bond type"

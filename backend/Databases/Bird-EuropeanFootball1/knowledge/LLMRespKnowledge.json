@@ -1,0 +1,3169 @@
+{
+    "sql_statements": [
+        {
+            "sql": "SELECT COUNT(*) FROM matchs WHERE season = 2008 AND AwayTeam = 'Ebbsfleet' AND FTR = 'D';",
+            "filename": "query_1534.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches in the 2008 season where Ebbsfleet played as the away team and the result was a draw.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "total games"
+                    ],
+                    "description": "match count = Count(*) to get the total number of matching records.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(*)"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "year condition",
+                        "season 2008"
+                    ],
+                    "description": "\"season = 2008\" refers to filtering matches from the 2008 season only.",
+                    "type": "condition",
+                    "sql_substring": "season = 2008"
+                },
+                {
+                    "idx": 2,
+                    "name": "away team",
+                    "alias": [
+                        "visiting team",
+                        "away side"
+                    ],
+                    "description": "\"AwayTeam = 'Ebbsfleet'\" refers to filtering matches where Ebbsfleet was the away team.",
+                    "type": "condition",
+                    "sql_substring": "AwayTeam = 'Ebbsfleet'"
+                },
+                {
+                    "idx": 3,
+                    "name": "draw result",
+                    "alias": [
+                        "tie game",
+                        "draw condition"
+                    ],
+                    "description": "\"FTR = 'D'\" refers to matches that ended in a draw, where the home and away goals were equal.",
+                    "type": "condition",
+                    "sql_substring": "FTR = 'D'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(COUNT(CASE WHEN country = 'England' THEN division ELSE NULL END) AS REAL) * 100 / COUNT(division) FROM divisions;",
+            "filename": "query_1535.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the percentage of divisions in England among all divisions.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of divisions",
+                    "alias": [
+                        "proportion of divisions",
+                        "share of divisions",
+                        "division percentage"
+                    ],
+                    "description": "percentage of divisions = Divide(Count(division where country = 'England'), Count(division)) * 100.",
+                    "type": "calculation",
+                    "sql_substring": "CAST(COUNT(CASE WHEN country = 'England' THEN division ELSE NULL END) AS REAL) * 100 / COUNT(division)"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT AwayTeam FROM matchs WHERE HomeTeam = 'Caen' AND season = 2010 AND FTR = 'A' GROUP BY AwayTeam ORDER BY COUNT(AwayTeam) DESC LIMIT 1;",
+            "filename": "query_1537.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the away team that lost the most times to Caen at home during the 2010 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "number of away team losses",
+                    "alias": [
+                        "loss count",
+                        "away team defeat count",
+                        "count of losses"
+                    ],
+                    "description": "number of away team losses = COUNT(AwayTeam).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(AwayTeam)"
+                },
+                {
+                    "idx": 1,
+                    "name": "home team is Caen",
+                    "alias": [
+                        "Caen as home team",
+                        "home team filter"
+                    ],
+                    "description": "\"home team is Caen\" refers to HomeTeam = 'Caen'.",
+                    "type": "condition",
+                    "sql_substring": "HomeTeam = 'Caen'"
+                },
+                {
+                    "idx": 2,
+                    "name": "season 2010",
+                    "alias": [
+                        "year 2010",
+                        "2010 season filter"
+                    ],
+                    "description": "\"season 2010\" refers to season = 2010.",
+                    "type": "condition",
+                    "sql_substring": "season = 2010"
+                },
+                {
+                    "idx": 3,
+                    "name": "away team victory",
+                    "alias": [
+                        "away win",
+                        "FTR is A"
+                    ],
+                    "description": "\"away team victory\" refers to FTR = 'A', meaning the away team won the match.",
+                    "type": "condition",
+                    "sql_substring": "FTR = 'A'"
+                },
+                {
+                    "idx": 4,
+                    "name": "group by away team",
+                    "alias": [
+                        "per away team",
+                        "aggregate by opponent"
+                    ],
+                    "description": "Should consider AwayTeam when aggregating number of away team losses.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY AwayTeam"
+                },
+                {
+                    "idx": 5,
+                    "name": "order by loss count descending",
+                    "alias": [
+                        "sort by most losses",
+                        "descending count"
+                    ],
+                    "description": "Consider records ordered by loss count in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(AwayTeam) DESC"
+                },
+                {
+                    "idx": 6,
+                    "name": "limit to one result",
+                    "alias": [
+                        "top result only",
+                        "single record"
+                    ],
+                    "description": "Consider only 1 distinct record.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(CASE WHEN Div = 'F1' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(Div) FROM matchs WHERE Date = '2005-07-30';",
+            "filename": "query_1538.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the percentage of matches played in division F1 among all matches on July 30, 2005.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of matches in F1",
+                    "alias": [
+                        "F1 match proportion",
+                        "fraction of F1 games",
+                        "division F1 share"
+                    ],
+                    "description": "percentage of matches in F1 = Divide(Sum(match where Div = 'F1'), Count(all matches)) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(CASE WHEN Div = 'F1' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "match date filter",
+                    "alias": [
+                        "specific date condition",
+                        "matches on 2005-07-30"
+                    ],
+                    "description": "\"Date = '2005-07-30'\" refers to filtering matches to include only those played on July 30, 2005",
+                    "type": "condition",
+                    "sql_substring": "Date = '2005-07-30'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(CASE WHEN HomeTeam = 'Sassuolo' OR AwayTeam = 'Sassuolo' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(FTR) FROM matchs WHERE FTR = 'D';",
+            "filename": "query_1539.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the percentage of matches that ended in a draw and involved Sassuolo as either the home or away team.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "draw matches involving Sassuolo",
+                    "alias": [
+                        "Sassuolo draw games",
+                        "matches with Sassuolo ending in draw"
+                    ],
+                    "description": "percentage of draw matches involving Sassuolo = Divide(Count(matches where HomeTeam or AwayTeam is 'Sassuolo' and FTR = 'D'), Total count of matches with FTR = 'D') * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(CASE WHEN HomeTeam = 'Sassuolo' OR AwayTeam = 'Sassuolo' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "draw result filter",
+                    "alias": [
+                        "tie games",
+                        "draw condition"
+                    ],
+                    "description": "\"FTR = 'D'\" refers to filtering matches where the final result is a draw, i.e., FTHG equals FTAG",
+                    "type": "condition",
+                    "sql_substring": "FTR = 'D'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(SUM(CASE WHEN FTAG = 2 THEN 1 ELSE 0 END) / COUNT(FTAG) AS REAL) * 100 FROM matchs WHERE season = 2017;",
+            "filename": "query_1540.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the percentage of matches in the 2017 season where the away team scored exactly 2 goals.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of matches with two away goals",
+                    "alias": [
+                        "away team scored two goals",
+                        "proportion of 2-goal away performances",
+                        "percentage of FTAG = 2"
+                    ],
+                    "description": "percentage of matches with two away goals = Divide(Count(matches where FTAG = 2), Count(all matches)) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(SUM(CASE WHEN FTAG = 2 THEN 1 ELSE 0 END) / COUNT(FTAG) AS REAL) * 100"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "match season condition",
+                        "filter by season"
+                    ],
+                    "description": "\"season = 2017\" refers to filtering matches to include only those played in the 2017 season",
+                    "type": "condition",
+                    "sql_substring": "season = 2017"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.HomeTeam, T1.AwayTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'EFL League One' AND T1.Div = 'E2';",
+            "filename": "query_1541.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home and away teams that played in matches belonging to the EFL League One division with division ID 'E2'.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "EFL League One",
+                    "alias": [
+                        "League One",
+                        "EFL division"
+                    ],
+                    "description": "\"EFL League One\" refers to the condition T2.name = 'EFL League One', used to filter divisions by their name.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'EFL League One'"
+                },
+                {
+                    "idx": 1,
+                    "name": "division ID E2",
+                    "alias": [
+                        "Div E2",
+                        "E2"
+                    ],
+                    "description": "\"division ID E2\" refers to the condition T1.Div = 'E2', used to filter matches by division identifier.",
+                    "type": "condition",
+                    "sql_substring": "T1.Div = 'E2'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division join",
+                    "alias": [
+                        "match division link",
+                        "match and division connection"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with their corresponding division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(DISTINCT CASE WHEN T1.FTHG >= 4 THEN HomeTeam ELSE NULL END) + COUNT(DISTINCT CASE WHEN T1.FTAG >= 4 THEN AwayTeam ELSE NULL END) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.country = 'Greece';",
+            "filename": "query_1542.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of distinct teams in Greece that scored at least 4 goals in a single match, either as the home or away team.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "teams scoring at least 4 goals",
+                    "alias": [
+                        "dominant performance teams"
+                    ],
+                    "description": "total_count = Count(DISTINCT HomeTeam where FTHG >= 4) + Count(DISTINCT AwayTeam where FTAG >= 4)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(DISTINCT CASE WHEN T1.FTHG >= 4 THEN HomeTeam ELSE NULL END) + COUNT(DISTINCT CASE WHEN T1.FTAG >= 4 THEN AwayTeam ELSE NULL END)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Greek league matches",
+                    "alias": [
+                        "matches in Greece",
+                        "Greece country filter"
+                    ],
+                    "description": "\"Greece\" refers to T2.country = 'Greece'",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'Greece'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division join",
+                    "alias": [
+                        "match to division link",
+                        "division information join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain country information for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2019 AND T2.name = 'Scottish Championship' AND T1.FTAG = 2 AND T1.FTHG = 2;",
+            "filename": "query_1543.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches in the 2019 season from the Scottish Championship division where both the home and away teams scored exactly 2 goals each.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games"
+                    ],
+                    "description": "match count = Count(Div in matchs table)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "match season",
+                        "year condition"
+                    ],
+                    "description": "\"2019 season\" refers to T1.season = 2019",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2019"
+                },
+                {
+                    "idx": 2,
+                    "name": "division name",
+                    "alias": [
+                        "league name",
+                        "Scottish Championship filter"
+                    ],
+                    "description": "\"Scottish Championship\" refers to T2.name = 'Scottish Championship'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Scottish Championship'"
+                },
+                {
+                    "idx": 3,
+                    "name": "away team goals",
+                    "alias": [
+                        "FTAG condition",
+                        "away goals filter"
+                    ],
+                    "description": "\"away team scored 2 goals\" refers to T1.FTAG = 2",
+                    "type": "condition",
+                    "sql_substring": "T1.FTAG = 2"
+                },
+                {
+                    "idx": 4,
+                    "name": "home team goals",
+                    "alias": [
+                        "FTHG condition",
+                        "home goals filter"
+                    ],
+                    "description": "\"home team scored 2 goals\" refers to T1.FTHG = 2",
+                    "type": "condition",
+                    "sql_substring": "T1.FTHG = 2"
+                },
+                {
+                    "idx": 5,
+                    "name": "match division join",
+                    "alias": [
+                        "match to division link",
+                        "division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain division details for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.HomeTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.country = 'Scotland' AND T1.FTHG = 10;",
+            "filename": "query_1544.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home teams that scored exactly 10 goals in a match in divisions located in Scotland.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "country",
+                    "alias": [
+                        "division country",
+                        "nationality of division",
+                        "location"
+                    ],
+                    "description": "\"Scotland\" refers to the country of the division, used to filter divisions located in Scotland.",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'Scotland'"
+                },
+                {
+                    "idx": 1,
+                    "name": "home goals",
+                    "alias": [
+                        "final home goals",
+                        "FTHG",
+                        "home team goals"
+                    ],
+                    "description": "\"FTHG = 10\" refers to matches where the home team scored exactly 10 goals at final time.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTHG = 10"
+                },
+                {
+                    "idx": 2,
+                    "name": "division match join",
+                    "alias": [
+                        "match division link",
+                        "team division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to connect match records with their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT (SELECT COUNT(T1.Div) AS total FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div WHERE T2.country = 'England' AND T1.season = 2012) AS num, CASE WHEN 1 THEN T.result END AS percentage FROM (SELECT 100.0 * COUNT(T1.Div) / (SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div WHERE T2.country = 'England' AND T1.season = 2012) AS result FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div WHERE T2.country = 'England' AND T1.season = 2012 GROUP BY T2.division) AS T;",
+            "filename": "query_1546.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the total number of matches and the percentage distribution of matches per division in England for the 2012 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of matches per division",
+                    "alias": [
+                        "match percentage by division",
+                        "division-wise match share"
+                    ],
+                    "description": "percentage of matches per division = Divide(Count(Div in a division), Total Count(Div)) * 100.0",
+                    "type": "calculation",
+                    "sql_substring": "100.0 * COUNT(T1.Div) / (SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div WHERE T2.country = 'England' AND T1.season = 2012) AS result"
+                },
+                {
+                    "idx": 1,
+                    "name": "total matches in England 2012",
+                    "alias": [
+                        "total match count",
+                        "England 2012 match total"
+                    ],
+                    "description": "num = Count of all matches in divisions located in England during the 2012 season",
+                    "type": "calculation",
+                    "sql_substring": "(SELECT COUNT(T1.Div) AS total FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div WHERE T2.country = 'England' AND T1.season = 2012) AS num"
+                },
+                {
+                    "idx": 2,
+                    "name": "count of matches",
+                    "alias": [
+                        "match count",
+                        "number of matches"
+                    ],
+                    "description": "Count(T1.Div) = Number of matches in a given group, such as by division",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div) AS total"
+                },
+                {
+                    "idx": 3,
+                    "name": "percentage result",
+                    "alias": [
+                        "match percentage",
+                        "output percentage"
+                    ],
+                    "description": "Consider the percentage value from subquery T as the final output column",
+                    "type": "calculation",
+                    "sql_substring": "CASE WHEN 1 THEN T.result END AS percentage"
+                },
+                {
+                    "idx": 4,
+                    "name": "country filter",
+                    "alias": [
+                        "England filter",
+                        "nationality condition"
+                    ],
+                    "description": "\"T2.country = 'England'\" refers to filtering divisions where the country is England",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'England'"
+                },
+                {
+                    "idx": 5,
+                    "name": "season filter",
+                    "alias": [
+                        "year condition",
+                        "2012 season"
+                    ],
+                    "description": "\"T1.season = 2012\" refers to filtering matches played in the 2012 season",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2012"
+                },
+                {
+                    "idx": 6,
+                    "name": "country filter",
+                    "alias": [
+                        "England filter",
+                        "nationality condition"
+                    ],
+                    "description": "\"T2.country = 'England'\" refers to filtering divisions where the country is England",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'England'"
+                },
+                {
+                    "idx": 7,
+                    "name": "season filter",
+                    "alias": [
+                        "year condition",
+                        "2012 season"
+                    ],
+                    "description": "\"T1.season = 2012\" refers to filtering matches played in the 2012 season",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2012"
+                },
+                {
+                    "idx": 8,
+                    "name": "group by division",
+                    "alias": [
+                        "division granularity",
+                        "per division grouping"
+                    ],
+                    "description": "Should consider T2.division when aggregating match counts to compute percentages per division",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.division"
+                },
+                {
+                    "idx": 9,
+                    "name": "match division join",
+                    "alias": [
+                        "match to division link",
+                        "division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T2.division = T1.Div to obtain division details for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div"
+                },
+                {
+                    "idx": 10,
+                    "name": "match division join",
+                    "alias": [
+                        "match to division link",
+                        "division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T2.division = T1.Div to obtain division details for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T2.division = T1.Div"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT (SELECT MAX(MAX(FTAG), MAX(FTHG)) FROM matchs WHERE season = 2021) AS T1, AwayTeam FROM matchs WHERE season = 2021 AND FTHG = T1 OR FTAG = T1;",
+            "filename": "query_1547.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the away teams that were involved in matches during the 2021 season where the number of goals scored by either the home or away team was equal to the highest single-team goal count in any match of that season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "maximum goal count",
+                    "alias": [
+                        "highest goal count",
+                        "max goals in season"
+                    ],
+                    "description": "maximum goal count = MAX(MAX(FTHG), MAX(FTAG)) from matches in season 2021, representing the highest number of goals scored by any single team in a match during that season.",
+                    "type": "calculation",
+                    "sql_substring": "(SELECT MAX(MAX(FTAG), MAX(FTHG)) FROM matchs WHERE season = 2021) AS T1"
+                },
+                {
+                    "idx": 1,
+                    "name": "maximum single-team goals",
+                    "alias": [
+                        "max team goals",
+                        "highest single match goals"
+                    ],
+                    "description": "maximum single-team goals = MAX(FTHG) and MAX(FTAG), then take the larger of the two to find the peak offensive output in a match.",
+                    "type": "calculation",
+                    "sql_substring": "MAX(MAX(FTAG), MAX(FTHG))"
+                },
+                {
+                    "idx": 2,
+                    "name": "2021 season filter",
+                    "alias": [
+                        "season 2021",
+                        "year 2021"
+                    ],
+                    "description": "\"season = 2021\" refers to filtering matches played in the 2021 season.",
+                    "type": "condition",
+                    "sql_substring": "season = 2021"
+                },
+                {
+                    "idx": 3,
+                    "name": "home team scored maximum",
+                    "alias": [
+                        "FTHG equals max"
+                    ],
+                    "description": "\"FTHG = T1\" refers to matches where the home team's goal count equals the maximum goal count observed in the 2021 season.",
+                    "type": "condition",
+                    "sql_substring": "FTHG = T1"
+                },
+                {
+                    "idx": 4,
+                    "name": "away team scored maximum",
+                    "alias": [
+                        "FTAG equals max"
+                    ],
+                    "description": "\"FTAG = T1\" refers to matches where the away team's goal count equals the maximum goal count observed in the 2021 season.",
+                    "type": "condition",
+                    "sql_substring": "FTAG = T1"
+                },
+                {
+                    "idx": 5,
+                    "name": "2021 season filter",
+                    "alias": [
+                        "season 2021",
+                        "year 2021"
+                    ],
+                    "description": "\"season = 2021\" refers to filtering matches played in the 2021 season.",
+                    "type": "condition",
+                    "sql_substring": "season = 2021"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT HomeTeam FROM matchs WHERE Div = 'P1' AND season = 2021 ORDER BY FTHG DESC LIMIT 1;",
+            "filename": "query_1548.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home team with the highest number of goals scored in a single match during the 2021 season in the P1 division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "division filter",
+                    "alias": [
+                        "division condition",
+                        "Div filter"
+                    ],
+                    "description": "\"Div = 'P1'\" refers to filtering matches played in the P1 division.",
+                    "type": "condition",
+                    "sql_substring": "Div = 'P1'"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "season condition",
+                        "year filter"
+                    ],
+                    "description": "\"season = 2021\" refers to filtering matches played in the 2021 season.",
+                    "type": "condition",
+                    "sql_substring": "season = 2021"
+                },
+                {
+                    "idx": 2,
+                    "name": "goal order",
+                    "alias": [
+                        "sort by goals",
+                        "FTHG order"
+                    ],
+                    "description": "Consider records ordered by final-time home-team goals in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY FTHG DESC"
+                },
+                {
+                    "idx": 3,
+                    "name": "top record",
+                    "alias": [
+                        "limit result",
+                        "single result"
+                    ],
+                    "description": "Consider only 1 distinct record, specifically the top one after sorting.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT Div FROM matchs WHERE season = 2008 AND FTR = 'D' GROUP BY Div ORDER BY COUNT(FTR) DESC LIMIT 1;",
+            "filename": "query_1550.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the division with the most draws in the 2008 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count of draws",
+                    "alias": [
+                        "number of draws",
+                        "draw count"
+                    ],
+                    "description": "count of draws = Count(FTR where FTR = 'D').",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "2008 season",
+                    "alias": [
+                        "season 2008",
+                        "year 2008"
+                    ],
+                    "description": "\"2008 season\" refers to season = 2008.",
+                    "type": "condition",
+                    "sql_substring": "season = 2008"
+                },
+                {
+                    "idx": 2,
+                    "name": "draw match",
+                    "alias": [
+                        "draw result",
+                        "tied game"
+                    ],
+                    "description": "\"draw match\" refers to FTR = 'D'.",
+                    "type": "condition",
+                    "sql_substring": "FTR = 'D'"
+                },
+                {
+                    "idx": 3,
+                    "name": "division grouping",
+                    "alias": [
+                        "group by division",
+                        "per division"
+                    ],
+                    "description": "Should consider Div when aggregating count of draws.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY Div"
+                },
+                {
+                    "idx": 4,
+                    "name": "descending order",
+                    "alias": [
+                        "order by descending",
+                        "highest first"
+                    ],
+                    "description": "Consider records in descending order of count of draws.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(FTR) DESC"
+                },
+                {
+                    "idx": 5,
+                    "name": "top result",
+                    "alias": [
+                        "limit 1",
+                        "only one result"
+                    ],
+                    "description": "Consider only 1 distinct record.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT HomeTeam FROM matchs WHERE Div = 'EC' AND Date = '2008-01-20' AND FTR = 'H';",
+            "filename": "query_1551.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home teams that played in division EC on January 20, 2008, and won the match.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "division EC",
+                    "alias": [
+                        "division id EC",
+                        "EC division"
+                    ],
+                    "description": "\"Div = 'EC'\" refers to filtering matches played in division with ID 'EC'.",
+                    "type": "condition",
+                    "sql_substring": "Div = 'EC'"
+                },
+                {
+                    "idx": 1,
+                    "name": "match date 2008-01-20",
+                    "alias": [
+                        "January 20 2008",
+                        "specific match date"
+                    ],
+                    "description": "\"Date = '2008-01-20'\" refers to filtering matches that occurred on January 20, 2008.",
+                    "type": "condition",
+                    "sql_substring": "Date = '2008-01-20'"
+                },
+                {
+                    "idx": 2,
+                    "name": "home team victory",
+                    "alias": [
+                        "home win",
+                        "FTR H",
+                        "home victory"
+                    ],
+                    "description": "\"FTR = 'H'\" refers to matches where the home team won, i.e., final-time result is 'H'.",
+                    "type": "condition",
+                    "sql_substring": "FTR = 'H'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.name FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.Date = '2009-09-13' AND T1.HomeTeam = 'Club Brugge' AND T1.AwayTeam = 'Genk';",
+            "filename": "query_1552.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the name of the division where a match took place on September 13, 2009, between Club Brugge as the home team and Genk as the away team.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match date",
+                    "alias": [
+                        "date of match",
+                        "game date"
+                    ],
+                    "description": "\"T1.Date = '2009-09-13'\" refers to the match being played on September 13, 2009.",
+                    "type": "condition",
+                    "sql_substring": "T1.Date = '2009-09-13'"
+                },
+                {
+                    "idx": 1,
+                    "name": "home team",
+                    "alias": [
+                        "home club",
+                        "host team"
+                    ],
+                    "description": "\"T1.HomeTeam = 'Club Brugge'\" refers to Club Brugge playing as the home team in the match.",
+                    "type": "condition",
+                    "sql_substring": "T1.HomeTeam = 'Club Brugge'"
+                },
+                {
+                    "idx": 2,
+                    "name": "away team",
+                    "alias": [
+                        "visiting team",
+                        "away club"
+                    ],
+                    "description": "\"T1.AwayTeam = 'Genk'\" refers to Genk playing as the away team in the match.",
+                    "type": "condition",
+                    "sql_substring": "T1.AwayTeam = 'Genk'"
+                },
+                {
+                    "idx": 3,
+                    "name": "division relation",
+                    "alias": [
+                        "match division link",
+                        "division lookup"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain the division name corresponding to the match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Scottish Premiership' AND (T1.season BETWEEN 2006 AND 2008);",
+            "filename": "query_1553.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches played in the Scottish Premiership division during the seasons from 2006 to 2008.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "match quantity"
+                    ],
+                    "description": "match count = Count(T1.Div)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Scottish Premiership",
+                    "alias": [
+                        "Scottish league",
+                        "Premiership"
+                    ],
+                    "description": "\"Scottish Premiership\" refers to T2.name = 'Scottish Premiership'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Scottish Premiership'"
+                },
+                {
+                    "idx": 2,
+                    "name": "season range",
+                    "alias": [
+                        "between 2006 and 2008",
+                        "season filter"
+                    ],
+                    "description": "season range refers to T1.season BETWEEN 2006 AND 2008",
+                    "type": "condition",
+                    "sql_substring": "T1.season BETWEEN 2006 AND 2008"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division link",
+                        "division connection"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with division details",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.division, T2.country FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.HomeTeam = 'Hearts' AND T1.AwayTeam = 'Hibernian';",
+            "filename": "query_1554.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the division and country where matches were played between Hearts as the home team and Hibernian as the away team.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "home team Hearts",
+                    "alias": [
+                        "Hearts home match",
+                        "HomeTeam Hearts"
+                    ],
+                    "description": "\"Hearts as home team\" refers to T1.HomeTeam = 'Hearts'.",
+                    "type": "condition",
+                    "sql_substring": "T1.HomeTeam = 'Hearts'"
+                },
+                {
+                    "idx": 1,
+                    "name": "away team Hibernian",
+                    "alias": [
+                        "Hibernian away match",
+                        "AwayTeam Hibernian"
+                    ],
+                    "description": "\"Hibernian as away team\" refers to T1.AwayTeam = 'Hibernian'.",
+                    "type": "condition",
+                    "sql_substring": "T1.AwayTeam = 'Hibernian'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division join",
+                    "alias": [
+                        "division match link",
+                        "matchs divisions join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain division details for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 3,
+                    "name": "distinct output",
+                    "alias": [
+                        "deduplicated result",
+                        "unique records"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate division and country entries.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.AwayTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' ORDER BY T1.FTAG DESC LIMIT 1;",
+            "filename": "query_1555.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the away team from the Bundesliga division that scored the largest number of final-time away goals in a single match.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga",
+                        "division name",
+                        "league name"
+                    ],
+                    "description": "\"Bundesliga division\" refers to filtering the divisions table where name = 'Bundesliga'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 1,
+                    "name": "match division join",
+                    "alias": [
+                        "division match link",
+                        "match league join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to link match records to their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 2,
+                    "name": "sort by away goals descending",
+                    "alias": [
+                        "order by FTAG descending",
+                        "rank by away goals"
+                    ],
+                    "description": "Consider records ordered by final-time away goals (FTAG) in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY T1.FTAG DESC"
+                },
+                {
+                    "idx": 3,
+                    "name": "limit to one result",
+                    "alias": [
+                        "top record",
+                        "only one row"
+                    ],
+                    "description": "Consider only 1 distinct record, specifically the top one after sorting.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.AwayTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.country = 'Italy' LIMIT 3;",
+            "filename": "query_1556.sql",
+            "db_id": "european_football_1",
+            "nl_description": "List the names of 3 away teams that played in divisions located in Italy.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "country filter",
+                    "alias": [
+                        "Italy filter",
+                        "division country condition"
+                    ],
+                    "description": "\"T2.country = 'Italy'\" refers to filtering divisions where the country is Italy.",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'Italy'"
+                },
+                {
+                    "idx": 1,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division join",
+                        "match-division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to link matches with their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 2,
+                    "name": "limit output",
+                    "alias": [
+                        "limit 3",
+                        "top 3 results"
+                    ],
+                    "description": "Consider only 3 records in the output.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 3"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.name FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2019 AND T1.FTR = 'D' GROUP BY T2.division ORDER BY COUNT(FTR) LIMIT 1;",
+            "filename": "query_1557.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the name of the division with the most drawn matches in the 2019 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count of drawn matches",
+                    "alias": [
+                        "number of draws",
+                        "draw frequency",
+                        "match draw count"
+                    ],
+                    "description": "count of drawn matches = COUNT(FTR) to measure how many matches ended in a draw for each division.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "year condition",
+                        "season 2019"
+                    ],
+                    "description": "\"season 2019\" refers to T1.season = 2019 to restrict the data to matches played in the 2019 season.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2019"
+                },
+                {
+                    "idx": 2,
+                    "name": "draw result",
+                    "alias": [
+                        "match draw",
+                        "tied game",
+                        "FTR D"
+                    ],
+                    "description": "\"draw result\" refers to T1.FTR = 'D' to identify matches where the final-time result was a draw (FTHG = FTAG).",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'D'"
+                },
+                {
+                    "idx": 3,
+                    "name": "division level aggregation",
+                    "alias": [
+                        "group by division",
+                        "per division"
+                    ],
+                    "description": "Should consider division when aggregating count of drawn matches to compute draw counts for each division.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.division"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "match to division link",
+                        "division lookup"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain division name for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 5,
+                    "name": "order by draw count",
+                    "alias": [
+                        "sort by draw frequency",
+                        "rank by draws"
+                    ],
+                    "description": "Consider records in descending order of draw count to identify the division with the most drawn matches.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(FTR)"
+                },
+                {
+                    "idx": 6,
+                    "name": "limit to top division",
+                    "alias": [
+                        "top 1 division",
+                        "only one result"
+                    ],
+                    "description": "Consider only 1 distinct record to return the single division with the highest number of drawn matches.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.HomeTeam) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'LaLiga' AND T1.HomeTeam = 'Valencia' AND T1.FTR = 'H';",
+            "filename": "query_1558.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches where Valencia won as the home team in the LaLiga division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games"
+                    ],
+                    "description": "match count = Count(T1.HomeTeam) where all conditions are satisfied.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.HomeTeam)"
+                },
+                {
+                    "idx": 1,
+                    "name": "LaLiga division",
+                    "alias": [
+                        "LaLiga",
+                        "division name"
+                    ],
+                    "description": "\"LaLiga\" refers to the division where T2.name = 'LaLiga'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'LaLiga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "home team",
+                    "alias": [
+                        "host team",
+                        "home side"
+                    ],
+                    "description": "\"Valencia\" refers to T1.HomeTeam = 'Valencia', indicating Valencia played at home.",
+                    "type": "condition",
+                    "sql_substring": "T1.HomeTeam = 'Valencia'"
+                },
+                {
+                    "idx": 3,
+                    "name": "home win",
+                    "alias": [
+                        "home victory",
+                        "home team win"
+                    ],
+                    "description": "\"home win\" refers to T1.FTR = 'H', meaning the home team won the match.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'H'"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match and division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.FTR) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Seria A' AND T1.FTR = 'D';",
+            "filename": "query_1559.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches that ended in a draw in the Serie A division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "draw matches count",
+                    "alias": [
+                        "number of draws",
+                        "count of drawn matches"
+                    ],
+                    "description": "Calculation: draw matches count = Count(FTR where FTR = 'D')",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Serie A division",
+                    "alias": [
+                        "Seria A",
+                        "Serie A league",
+                        "division name Serie A"
+                    ],
+                    "description": "Condition: 'Serie A division' refers to T2.name = 'Seria A'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Seria A'"
+                },
+                {
+                    "idx": 2,
+                    "name": "draw result",
+                    "alias": [
+                        "draw match",
+                        "tied game",
+                        "FTR D"
+                    ],
+                    "description": "Condition: 'draw result' refers to T1.FTR = 'D'",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'D'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division link",
+                        "match division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with division details",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(division) FROM divisions WHERE country = 'England';",
+            "filename": "query_1560.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of divisions in England.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count divisions",
+                    "alias": [
+                        "number of divisions",
+                        "division count"
+                    ],
+                    "description": "count divisions = Count(division)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(division)"
+                },
+                {
+                    "idx": 1,
+                    "name": "country filter",
+                    "alias": [
+                        "England filter",
+                        "country is England"
+                    ],
+                    "description": "\"country = 'England'\" refers to filtering records where the country column has the value 'England'",
+                    "type": "condition",
+                    "sql_substring": "country = 'England'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT name FROM divisions WHERE country = 'Netherlands';",
+            "filename": "query_1561.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the names of divisions in the Netherlands.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "country filter",
+                    "alias": [
+                        "Netherlands filter",
+                        "division country condition"
+                    ],
+                    "description": "\"country = 'Netherlands'\" refers to filtering divisions where the country is the Netherlands.",
+                    "type": "condition",
+                    "sql_substring": "country = 'Netherlands'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CASE WHEN FTR = 'H' THEN 'East Fife' ELSE 'Dumbarton' END AS WINNER FROM matchs WHERE Date = '2009-10-10' AND HomeTeam = 'East Fife' AND AwayTeam = 'Dumbarton';",
+            "filename": "query_1562.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Determine the winner of the match between East Fife and Dumbarton on October 10, 2009, based on the final result.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "winner determination",
+                    "alias": [
+                        "match winner",
+                        "winning team",
+                        "result interpretation"
+                    ],
+                    "description": "winner = CASE WHEN FTR = 'H' THEN 'East Fife' ELSE 'Dumbarton' END, using match result (FTR) to decide the winning team based on home or away victory.",
+                    "type": "calculation",
+                    "sql_substring": "CASE WHEN FTR = 'H' THEN 'East Fife' ELSE 'Dumbarton' END AS WINNER"
+                },
+                {
+                    "idx": 1,
+                    "name": "match date filter",
+                    "alias": [
+                        "specific date",
+                        "date condition"
+                    ],
+                    "description": "\"Date = '2009-10-10'\" refers to filtering matches played on October 10, 2009.",
+                    "type": "condition",
+                    "sql_substring": "Date = '2009-10-10'"
+                },
+                {
+                    "idx": 2,
+                    "name": "home team filter",
+                    "alias": [
+                        "host team",
+                        "home side"
+                    ],
+                    "description": "\"HomeTeam = 'East Fife'\" refers to filtering matches where East Fife was the home team.",
+                    "type": "condition",
+                    "sql_substring": "HomeTeam = 'East Fife'"
+                },
+                {
+                    "idx": 3,
+                    "name": "away team filter",
+                    "alias": [
+                        "visiting team",
+                        "opponent team"
+                    ],
+                    "description": "\"AwayTeam = 'Dumbarton'\" refers to filtering matches where Dumbarton was the away team.",
+                    "type": "condition",
+                    "sql_substring": "AwayTeam = 'Dumbarton'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT FTHG, FTAG FROM matchs WHERE Date = '2009-04-26' AND HomeTeam = 'Bursaspor' AND AwayTeam = 'Denizlispor';",
+            "filename": "query_1563.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Retrieve the final home and away team goals for the match played on April 26, 2009, between Bursaspor and Denizlispor with Bursaspor as the home team.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match date",
+                    "alias": [
+                        "date",
+                        "game date",
+                        "match day"
+                    ],
+                    "description": "\"Date = '2009-04-26'\" refers to filtering matches played on April 26, 2009.",
+                    "type": "condition",
+                    "sql_substring": "Date = '2009-04-26'"
+                },
+                {
+                    "idx": 1,
+                    "name": "home team",
+                    "alias": [
+                        "host team",
+                        "home side"
+                    ],
+                    "description": "\"HomeTeam = 'Bursaspor'\" refers to filtering matches where Bursaspor played as the home team.",
+                    "type": "condition",
+                    "sql_substring": "HomeTeam = 'Bursaspor'"
+                },
+                {
+                    "idx": 2,
+                    "name": "away team",
+                    "alias": [
+                        "visiting team",
+                        "away side"
+                    ],
+                    "description": "\"AwayTeam = 'Denizlispor'\" refers to filtering matches where Denizlispor played as the visiting team.",
+                    "type": "condition",
+                    "sql_substring": "AwayTeam = 'Denizlispor'"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CASE WHEN T1.FTR = 'H' THEN T1.HomeTeam ELSE T1.AwayTeam END AS WINNER FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Ligue 2' ORDER BY T1.FTAG + T1.FTHG DESC LIMIT 1;",
+            "filename": "query_1565.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the winning team from the match in the Ligue 2 division with the highest total number of goals scored by both teams.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "winner team",
+                    "alias": [
+                        "winning team",
+                        "match winner"
+                    ],
+                    "description": "winner team = CASE WHEN FTR = 'H' THEN HomeTeam ELSE AwayTeam END, determining the team that won the match based on the result.",
+                    "type": "calculation",
+                    "sql_substring": "CASE WHEN T1.FTR = 'H' THEN T1.HomeTeam ELSE T1.AwayTeam END AS WINNER"
+                },
+                {
+                    "idx": 1,
+                    "name": "total goals",
+                    "alias": [
+                        "sum of goals",
+                        "combined goals"
+                    ],
+                    "description": "total goals = FTHG + FTAG, calculating the total number of goals scored in a match by both the home and away teams.",
+                    "type": "calculation",
+                    "sql_substring": "T1.FTAG + T1.FTHG"
+                },
+                {
+                    "idx": 2,
+                    "name": "Ligue 2",
+                    "alias": [
+                        "division Ligue 2"
+                    ],
+                    "description": "\"Ligue 2\" refers to filtering matches where the division name is 'Ligue 2' in the divisions table.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Ligue 2'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division link",
+                        "division match connection"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain division details for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 4,
+                    "name": "order by total goals descending",
+                    "alias": [
+                        "sort by goals high to low",
+                        "rank by total goals"
+                    ],
+                    "description": "Consider records ordered by total goals (FTHG + FTAG) in descending order to prioritize matches with more goals.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY T1.FTAG + T1.FTHG DESC"
+                },
+                {
+                    "idx": 5,
+                    "name": "limit to one result",
+                    "alias": [
+                        "top match",
+                        "single result"
+                    ],
+                    "description": "Consider only 1 distinct record, returning the match with the highest total goals.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.FTR) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'LaLiga 2' AND T1.Date = '2016-03-27' AND T1.FTR = 'A';",
+            "filename": "query_1566.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches in LaLiga 2 on March 27, 2016, where the away team won.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games"
+                    ],
+                    "description": "match count = Count(FTR) to get the total number of away team victories.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "LaLiga 2",
+                    "alias": [
+                        "division name",
+                        "league name"
+                    ],
+                    "description": "\"LaLiga 2\" refers to the division name filter applied on the divisions table to restrict results to matches in that specific league.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'LaLiga 2'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match date",
+                    "alias": [
+                        "date of match",
+                        "game date"
+                    ],
+                    "description": "\"2016-03-27\" refers to filtering matches played on March 27, 2016.",
+                    "type": "condition",
+                    "sql_substring": "T1.Date = '2016-03-27'"
+                },
+                {
+                    "idx": 3,
+                    "name": "away team victory",
+                    "alias": [
+                        "away win",
+                        "FTR A"
+                    ],
+                    "description": "\"FTR = 'A'\" refers to matches where the final-time result is an away team victory, meaning the away team scored more goals than the home team.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'A'"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division relation",
+                    "alias": [
+                        "match league join",
+                        "division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to link each match to its corresponding division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.FTR) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'National League' AND T1.Date = '2018-08-07' AND T1.FTR = 'D';",
+            "filename": "query_1567.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches that ended in a draw on August 7, 2018, in the National League.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count matches",
+                    "alias": [
+                        "match count",
+                        "number of matches"
+                    ],
+                    "description": "count matches = Count(FTR) to determine the total number of drawn matches.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "National League",
+                    "alias": [
+                        "division name",
+                        "league name"
+                    ],
+                    "description": "\"National League\" refers to the condition where T2.name = 'National League' to filter matches from this specific division.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'National League'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match date",
+                    "alias": [
+                        "date",
+                        "match day"
+                    ],
+                    "description": "\"2018-08-07\" refers to T1.Date = '2018-08-07' to include only matches played on that specific date.",
+                    "type": "condition",
+                    "sql_substring": "T1.Date = '2018-08-07'"
+                },
+                {
+                    "idx": 3,
+                    "name": "draw result",
+                    "alias": [
+                        "draw",
+                        "tie",
+                        "final time draw"
+                    ],
+                    "description": "\"draw\" refers to T1.FTR = 'D' indicating that the match ended in a tie with equal goals for both teams.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'D'"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match league connection"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to link matches with their respective league information.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.country FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division GROUP BY T2.country ORDER BY SUM(T1.FTAG) DESC LIMIT 1;",
+            "filename": "query_1568.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the country with the highest total number of goals scored by away teams across all matches.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "total away goals",
+                    "alias": [
+                        "sum of away goals",
+                        "away team goals sum"
+                    ],
+                    "description": "total away goals = SUM(T1.FTAG).",
+                    "type": "calculation",
+                    "sql_substring": "SUM(T1.FTAG)"
+                },
+                {
+                    "idx": 1,
+                    "name": "group by country",
+                    "alias": [
+                        "country grouping",
+                        "aggregate by country"
+                    ],
+                    "description": "Should consider T2.country when aggregating total away goals.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.country"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division join",
+                    "alias": [
+                        "division match link",
+                        "match to division join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain country information for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 3,
+                    "name": "sort by total away goals descending",
+                    "alias": [
+                        "order by away goals high to low",
+                        "descending away goals"
+                    ],
+                    "description": "Consider records ordered by total away goals in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY SUM(T1.FTAG) DESC"
+                },
+                {
+                    "idx": 4,
+                    "name": "limit to one result",
+                    "alias": [
+                        "top one result",
+                        "only first record"
+                    ],
+                    "description": "Consider only 1 distinct record.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.division, T2.name FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2011 AND T1.FTHG = 1 AND T1.FTAG = 8;",
+            "filename": "query_1569.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the division ID and name of divisions where a match occurred in the 2011 season with the home team scoring exactly 1 goal and the away team scoring exactly 8 goals.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "season filter",
+                    "alias": [
+                        "match season",
+                        "year condition"
+                    ],
+                    "description": "\"season = 2011\" refers to filtering matches that took place in the 2011 season.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2011"
+                },
+                {
+                    "idx": 1,
+                    "name": "home goals condition",
+                    "alias": [
+                        "FTHG condition",
+                        "home team goals"
+                    ],
+                    "description": "\"FTHG = 1\" refers to matches where the home team scored exactly 1 goal by the final time.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTHG = 1"
+                },
+                {
+                    "idx": 2,
+                    "name": "away goals condition",
+                    "alias": [
+                        "FTAG condition",
+                        "away team goals"
+                    ],
+                    "description": "\"FTAG = 8\" refers to matches where the away team scored exactly 8 goals by the final time.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTAG = 8"
+                },
+                {
+                    "idx": 3,
+                    "name": "division match join",
+                    "alias": [
+                        "match division join",
+                        "division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to link match records to their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.name FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.FTAG = 0 AND T1.FTHG = 0 GROUP BY T2.division ORDER BY COUNT(T1.FTAG) DESC LIMIT 1;",
+            "filename": "query_1571.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the name of the division with the most matches that ended in a 0-0 draw.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count away goals",
+                    "alias": [
+                        "number of away goals",
+                        "away goal count"
+                    ],
+                    "description": "count away goals = COUNT(T1.FTAG).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.FTAG)"
+                },
+                {
+                    "idx": 1,
+                    "name": "zero away goals",
+                    "alias": [
+                        "no away goals",
+                        "away team scored zero"
+                    ],
+                    "description": "\"T1.FTAG = 0\" refers to matches where the away team scored zero goals.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTAG = 0"
+                },
+                {
+                    "idx": 2,
+                    "name": "zero home goals",
+                    "alias": [
+                        "no home goals",
+                        "home team scored zero"
+                    ],
+                    "description": "\"T1.FTHG = 0\" refers to matches where the home team scored zero goals.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTHG = 0"
+                },
+                {
+                    "idx": 3,
+                    "name": "group by division",
+                    "alias": [
+                        "per division",
+                        "by division"
+                    ],
+                    "description": "Should consider division when aggregating match counts.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.division"
+                },
+                {
+                    "idx": 4,
+                    "name": "join matches and divisions",
+                    "alias": [
+                        "match division link",
+                        "division match join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain division name.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 5,
+                    "name": "order by count descending",
+                    "alias": [
+                        "sort by most",
+                        "descending count"
+                    ],
+                    "description": "Consider records ordered by count of away goals in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(T1.FTAG) DESC"
+                },
+                {
+                    "idx": 6,
+                    "name": "limit to one",
+                    "alias": [
+                        "top one result",
+                        "only one record"
+                    ],
+                    "description": "Consider only 1 distinct record.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Date) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Scottish League One' AND T1.Date = (SELECT Date FROM matchs WHERE FTHG = 5 AND FTAG = 2 AND HomeTeam = 'Pro Vercelli' AND AwayTeam = 'Pescara');",
+            "filename": "query_1572.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches played on the same date as the match where Pro Vercelli scored 5 goals and Pescara scored 2 goals, specifically in the Scottish League One division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games",
+                        "total games"
+                    ],
+                    "description": "match count = Count(T1.Date).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Date)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Scottish League One",
+                    "alias": [
+                        "League One",
+                        "Scottish division",
+                        "division name"
+                    ],
+                    "description": "Should filter divisions where name = 'Scottish League One' to identify matches in this specific league.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Scottish League One'"
+                },
+                {
+                    "idx": 2,
+                    "name": "specific match date",
+                    "alias": [
+                        "target date",
+                        "Pro Vercelli vs Pescara date",
+                        "game date"
+                    ],
+                    "description": "\"specific match date\" refers to the Date from matchs where FTHG = 5, FTAG = 2, HomeTeam = 'Pro Vercelli', and AwayTeam = 'Pescara'.",
+                    "type": "condition",
+                    "sql_substring": "T1.Date = (SELECT Date FROM matchs WHERE FTHG = 5 AND FTAG = 2 AND HomeTeam = 'Pro Vercelli' AND AwayTeam = 'Pescara')"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match and division link",
+                        "league match connection"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to associate matches with their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.country = 'Greece' AND T1.FTHG = 5 AND T1.FTAG = 0;",
+            "filename": "query_1573.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches played in Greece where the home team scored exactly 5 goals and the away team scored 0 goals.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games"
+                    ],
+                    "description": "match count = Count(T1.Div).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "country filter",
+                    "alias": [
+                        "Greece",
+                        "country condition"
+                    ],
+                    "description": "\"Greece\" refers to T2.country = 'Greece'.",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'Greece'"
+                },
+                {
+                    "idx": 2,
+                    "name": "home team goals",
+                    "alias": [
+                        "FTHG",
+                        "home goals"
+                    ],
+                    "description": "\"home team scored 5 goals\" refers to T1.FTHG = 5.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTHG = 5"
+                },
+                {
+                    "idx": 3,
+                    "name": "away team goals",
+                    "alias": [
+                        "FTAG",
+                        "away goals"
+                    ],
+                    "description": "\"away team scored 0 goals\" refers to T1.FTAG = 0.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTAG = 0"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match and division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with their division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T2.country FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.HomeTeam = 'Bradford' OR T1.AwayTeam = 'Bradford';",
+            "filename": "query_1574.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the countries where matches involving Bradford as either the home or away team were played.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "home team is Bradford",
+                    "alias": [
+                        "Bradford home match",
+                        "Bradford as home team"
+                    ],
+                    "description": "\"HomeTeam = 'Bradford'\" refers to matches where Bradford played as the home team.",
+                    "type": "condition",
+                    "sql_substring": "T1.HomeTeam = 'Bradford'"
+                },
+                {
+                    "idx": 1,
+                    "name": "away team is Bradford",
+                    "alias": [
+                        "Bradford away match",
+                        "Bradford as away team"
+                    ],
+                    "description": "\"AwayTeam = 'Bradford'\" refers to matches where Bradford played as the away team.",
+                    "type": "condition",
+                    "sql_substring": "T1.AwayTeam = 'Bradford'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match to division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain country information for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 3,
+                    "name": "distinct output",
+                    "alias": [
+                        "unique results",
+                        "deduplicated output"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate countries in the result.",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(DISTINCT T1.HomeTeam) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Eredivisie' AND T1.season = 2008;",
+            "filename": "query_1575.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of distinct home teams that played in the Eredivisie division during the 2008 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "distinct home teams count",
+                    "alias": [
+                        "number of unique home teams",
+                        "count of home teams",
+                        "unique home team count"
+                    ],
+                    "description": "Calculation: distinct_home_teams_count = Count(DISTINCT HomeTeam).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(DISTINCT T1.HomeTeam)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Eredivisie division",
+                    "alias": [
+                        "Eredivisie league",
+                        "division name Eredivisie"
+                    ],
+                    "description": "\"Eredivisie\" refers to the league division where T2.name = 'Eredivisie'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Eredivisie'"
+                },
+                {
+                    "idx": 2,
+                    "name": "2008 season",
+                    "alias": [
+                        "season 2008",
+                        "year 2008"
+                    ],
+                    "description": "\"2008 season\" refers to matches where T1.season = 2008.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2008"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division join",
+                        "link match to division"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to link match records to their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(COUNT(CASE WHEN T2.name = 'Liga NOS' THEN T1.Div ELSE NULL END) AS REAL) * 100 / COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.FTHG = 1 AND FTAG = 1;",
+            "filename": "query_1577.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the percentage of matches with a 1-1 draw result that took place in the Liga NOS division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "percentage of matches",
+                    "alias": [
+                        "proportion of matches",
+                        "match percentage"
+                    ],
+                    "description": "percentage of matches = Divide(Count(Div where name = 'Liga NOS'), Count(Div)) * 100",
+                    "type": "calculation",
+                    "sql_substring": "CAST(COUNT(CASE WHEN T2.name = 'Liga NOS' THEN T1.Div ELSE NULL END) AS REAL) * 100 / COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "home team scored one goal",
+                    "alias": [
+                        "one home goal",
+                        "FTHG equals one"
+                    ],
+                    "description": "\"FTHG = 1\" refers to matches where the final-time home-team goals equal 1",
+                    "type": "condition",
+                    "sql_substring": "T1.FTHG = 1"
+                },
+                {
+                    "idx": 2,
+                    "name": "away team scored one goal",
+                    "alias": [
+                        "one away goal",
+                        "FTAG equals one"
+                    ],
+                    "description": "\"FTAG = 1\" refers to matches where the final-time away-team goals equal 1",
+                    "type": "condition",
+                    "sql_substring": "FTAG = 1"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match and division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain division name",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2021 AND T2.name = 'Premier League';",
+            "filename": "query_1578.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches played in the 2021 season in the Premier League division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "match quantity"
+                    ],
+                    "description": "match count = Count(T1.Div)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "match season",
+                        "year condition"
+                    ],
+                    "description": "\"2021 season\" refers to T1.season = 2021",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 2,
+                    "name": "division name filter",
+                    "alias": [
+                        "league name condition",
+                        "Premier League filter"
+                    ],
+                    "description": "\"Premier League\" refers to T2.name = 'Premier League'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Premier League'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division join",
+                        "division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain division details for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.HomeTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.Date = '2020-10-02' AND T2.name = 'Bundesliga';",
+            "filename": "query_1579.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home teams that played on October 2, 2020, in the Bundesliga division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match date",
+                    "alias": [
+                        "date of match",
+                        "game date"
+                    ],
+                    "description": "\"T1.Date = '2020-10-02'\" refers to filtering matches played on October 2, 2020.",
+                    "type": "condition",
+                    "sql_substring": "T1.Date = '2020-10-02'"
+                },
+                {
+                    "idx": 1,
+                    "name": "division name",
+                    "alias": [
+                        "league name",
+                        "competition name"
+                    ],
+                    "description": "\"T2.name = 'Bundesliga'\" refers to filtering for matches in the division named 'Bundesliga'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division relation",
+                    "alias": [
+                        "match league join",
+                        "division join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to link match records to their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CASE WHEN T1.FTR = 'H' THEN T1.HomeTeam WHEN T1.FTR = 'A' THEN T1.AwayTeam END AS WINNER FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.Date = '2020-10-02' AND T2.name = 'Bundesliga';",
+            "filename": "query_1580.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the winning team in each Bundesliga match played on October 2, 2020.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "winner team",
+                    "alias": [
+                        "winning team",
+                        "match winner"
+                    ],
+                    "description": "WINNER = CASE WHEN FTR is 'H' then HomeTeam else AwayTeam (when FTR is 'A') to identify the team that won the match.",
+                    "type": "calculation",
+                    "sql_substring": "CASE WHEN T1.FTR = 'H' THEN T1.HomeTeam WHEN T1.FTR = 'A' THEN T1.AwayTeam END AS WINNER"
+                },
+                {
+                    "idx": 1,
+                    "name": "match date",
+                    "alias": [
+                        "date of match",
+                        "game date"
+                    ],
+                    "description": "\"on October 2, 2020\" refers to T1.Date = '2020-10-02'.",
+                    "type": "condition",
+                    "sql_substring": "T1.Date = '2020-10-02'"
+                },
+                {
+                    "idx": 2,
+                    "name": "league name",
+                    "alias": [
+                        "division name",
+                        "competition name"
+                    ],
+                    "description": "\"Bundesliga\" refers to T2.name = 'Bundesliga' to filter matches from the Bundesliga division.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match league join",
+                        "division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to associate matches with their respective league details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.HomeTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' AND T1.FTR = 'H' GROUP BY T1.HomeTeam ORDER BY COUNT(T1.FTR) DESC LIMIT 1;",
+            "filename": "query_1581.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home team in the Bundesliga that has the most home victories.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "count of home victories",
+                    "alias": [
+                        "number of home wins",
+                        "home win count"
+                    ],
+                    "description": "count of home victories = Count(T1.FTR where FTR = 'H').",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.FTR)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga league",
+                        "division name"
+                    ],
+                    "description": "\"Bundesliga\" refers to the league with name 'Bundesliga' in the divisions table.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "home victory",
+                    "alias": [
+                        "home win",
+                        "home team win"
+                    ],
+                    "description": "\"home victory\" refers to matches where FTR = 'H', meaning the home team scored more goals than the away team.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'H'"
+                },
+                {
+                    "idx": 3,
+                    "name": "team level aggregation",
+                    "alias": [
+                        "per home team",
+                        "group by home team"
+                    ],
+                    "description": "Should consider HomeTeam when aggregating match results.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T1.HomeTeam"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division join",
+                        "link matches to divisions"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to get division details for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 5,
+                    "name": "descending order by win count",
+                    "alias": [
+                        "sort by most wins",
+                        "order by wins descending"
+                    ],
+                    "description": "Consider records ordered by count of home victories in descending order.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(T1.FTR) DESC"
+                },
+                {
+                    "idx": 6,
+                    "name": "top result only",
+                    "alias": [
+                        "limit to one",
+                        "single result"
+                    ],
+                    "description": "Consider only 1 distinct record, i.e., the team with the highest number of home wins.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' AND T1.AwayTeam = 'Werder Bremen' AND T1.FTR = 'A';",
+            "filename": "query_1582.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches where Werder Bremen won as the away team in the Bundesliga division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "count of matches",
+                        "number of matches"
+                    ],
+                    "description": "match count = Count(T1.Div)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga",
+                        "division name"
+                    ],
+                    "description": "\"Bundesliga division\" refers to T2.name = 'Bundesliga'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "away team",
+                    "alias": [
+                        "away team name",
+                        "visiting team"
+                    ],
+                    "description": "\"away team\" refers to T1.AwayTeam = 'Werder Bremen'",
+                    "type": "condition",
+                    "sql_substring": "T1.AwayTeam = 'Werder Bremen'"
+                },
+                {
+                    "idx": 3,
+                    "name": "away victory",
+                    "alias": [
+                        "away win",
+                        "FTR away"
+                    ],
+                    "description": "\"away victory\" refers to T1.FTR = 'A'",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'A'"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match and division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with division details",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' AND T1.FTR = 'A' AND T1.season = 2021;",
+            "filename": "query_1583.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches in the 2021 season where the away team won in the Bundesliga division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games"
+                    ],
+                    "description": "match count = Count(T1.Div).",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga",
+                        "division name"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain division details, filtering by T2.name = 'Bundesliga'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "away team victory",
+                    "alias": [
+                        "away win",
+                        "FTR A"
+                    ],
+                    "description": "\"away team victory\" refers to T1.FTR = 'A', indicating the away team scored more goals than the home team.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'A'"
+                },
+                {
+                    "idx": 3,
+                    "name": "2021 season",
+                    "alias": [
+                        "season 2021",
+                        "year 2021"
+                    ],
+                    "description": "\"2021 season\" refers to T1.season = 2021.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "division match link",
+                        "match and division join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with their respective division information.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(T1.Div) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' AND T1.FTR = 'D';",
+            "filename": "query_1584.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Count the number of matches that ended in a draw in the Bundesliga division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "count of games"
+                    ],
+                    "description": "match count = Count(T1.Div)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(T1.Div)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga",
+                        "division name"
+                    ],
+                    "description": "\"Bundesliga\" refers to T2.name = 'Bundesliga'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "draw result",
+                    "alias": [
+                        "draw match",
+                        "tied game"
+                    ],
+                    "description": "\"draw\" refers to T1.FTR = 'D'",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'D'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division relation",
+                    "alias": [
+                        "match division join",
+                        "division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain division details for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT COUNT(CASE WHEN T2.name = 'Bundesliga' THEN 1 ELSE NULL END) - COUNT(CASE WHEN T2.name = 'Premier League' THEN 1 ELSE NULL END) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2021 AND T1.FTR = 'H';",
+            "filename": "query_1585.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the difference in the number of home victories between the Bundesliga and the Premier League during the 2021 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "goal difference",
+                    "alias": [
+                        "difference in home wins",
+                        "Bundesliga minus Premier League",
+                        "win count difference"
+                    ],
+                    "description": "goal difference = Count(matches where division is 'Bundesliga' and result is home win') - Count(matches where division is 'Premier League' and result is home win')",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(CASE WHEN T2.name = 'Bundesliga' THEN 1 ELSE NULL END) - COUNT(CASE WHEN T2.name = 'Premier League' THEN 1 ELSE NULL END)"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "year condition",
+                        "2021 season"
+                    ],
+                    "description": "\"season = 2021\" refers to filtering matches played in the 2021 season",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 2,
+                    "name": "home victory",
+                    "alias": [
+                        "home win",
+                        "FTR H"
+                    ],
+                    "description": "\"FTR = 'H'\" refers to matches where the home team won, i.e., FTHG > FTAG",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'H'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "division relation",
+                        "match to division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain division names for matches",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT DISTINCT T1.HomeTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2021 AND T1.FTR = 'H' AND T2.name = 'Bundesliga';",
+            "filename": "query_1586.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home teams that won a match in the 2021 season in the Bundesliga division.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "season 2021",
+                    "alias": [
+                        "2021 season",
+                        "year 2021"
+                    ],
+                    "description": "\"season 2021\" refers to T1.season = 2021",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 1,
+                    "name": "home win",
+                    "alias": [
+                        "home team victory",
+                        "home victory"
+                    ],
+                    "description": "\"home win\" refers to T1.FTR = 'H'",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'H'"
+                },
+                {
+                    "idx": 2,
+                    "name": "Bundesliga",
+                    "alias": [
+                        "division Bundesliga",
+                        "league Bundesliga"
+                    ],
+                    "description": "\"Bundesliga\" refers to T2.name = 'Bundesliga'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match division link",
+                        "match and division join"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to obtain division details for each match",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 4,
+                    "name": "distinct teams",
+                    "alias": [
+                        "unique teams",
+                        "deduplicated teams"
+                    ],
+                    "description": "Consider only distinct records to avoid duplicate home teams in the result",
+                    "type": "output",
+                    "sql_substring": "DISTINCT"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CASE WHEN COUNT(CASE WHEN T1.HomeTeam = 'Augsburg' THEN 1 ELSE NULL END) - COUNT(CASE WHEN T1.HomeTeam = ' Mainz' THEN 1 ELSE NULL END) > 0 THEN 'Augsburg' ELSE 'Mainz' END FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2021 AND T1.FTR = 'H';",
+            "filename": "query_1587.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Determine which team, Augsburg or Mainz, had more home victories in the 2021 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "team with more home wins",
+                    "alias": [
+                        "home win advantage",
+                        "better home performance",
+                        "dominant home team"
+                    ],
+                    "description": "team with more home wins = IF (Count of matches where HomeTeam is 'Augsburg' and FTR is 'H') - (Count of matches where HomeTeam is 'Mainz' and FTR is 'H') > 0 THEN 'Augsburg' ELSE 'Mainz'.",
+                    "type": "calculation",
+                    "sql_substring": "CASE WHEN COUNT(CASE WHEN T1.HomeTeam = 'Augsburg' THEN 1 ELSE NULL END) - COUNT(CASE WHEN T1.HomeTeam = ' Mainz' THEN 1 ELSE NULL END) > 0 THEN 'Augsburg' ELSE 'Mainz' END"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "match season",
+                        "year condition"
+                    ],
+                    "description": "\"2021 season\" refers to T1.season = 2021.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 2,
+                    "name": "home victory condition",
+                    "alias": [
+                        "home win",
+                        "FTR home win"
+                    ],
+                    "description": "\"home victory\" refers to T1.FTR = 'H', meaning the home team won the match (FTHG > FTAG).",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'H'"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division relation",
+                    "alias": [
+                        "division join",
+                        "match to division link"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to associate matches with their respective divisions.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.HomeTeam FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' AND T1.season = 2021 ORDER BY T1.FTHG DESC LIMIT 1;",
+            "filename": "query_1588.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home team that scored the most goals in a single match in the Bundesliga during the 2021 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga",
+                        "German league",
+                        "division name"
+                    ],
+                    "description": "\"Bundesliga\" refers to filtering divisions where T2.name = 'Bundesliga'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 1,
+                    "name": "2021 season",
+                    "alias": [
+                        "season 2021",
+                        "year 2021"
+                    ],
+                    "description": "\"season = 2021\" refers to filtering matches where T1.season = 2021.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 2,
+                    "name": "match division join",
+                    "alias": [
+                        "division match link",
+                        "match division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to connect match records with their respective league divisions.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 3,
+                    "name": "most home goals",
+                    "alias": [
+                        "highest FTHG",
+                        "top home goals"
+                    ],
+                    "description": "Consider records ordered by T1.FTHG in descending order to prioritize matches with the most home team goals.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY T1.FTHG DESC"
+                },
+                {
+                    "idx": 4,
+                    "name": "top record only",
+                    "alias": [
+                        "limit 1",
+                        "single result"
+                    ],
+                    "description": "Consider only 1 record in the output, as specified by LIMIT 1.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT SUM(T1.FTHG) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'Bundesliga' AND T1.season = 2021;",
+            "filename": "query_1589.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the total number of goals scored by home teams in the Bundesliga during the 2021 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "total home goals",
+                    "alias": [
+                        "sum of home goals",
+                        "home team goals sum"
+                    ],
+                    "description": "total home goals = Sum(FTHG)",
+                    "type": "calculation",
+                    "sql_substring": "SUM(T1.FTHG)"
+                },
+                {
+                    "idx": 1,
+                    "name": "Bundesliga division",
+                    "alias": [
+                        "Bundesliga",
+                        "division name Bundesliga"
+                    ],
+                    "description": "\"Bundesliga\" refers to T2.name = 'Bundesliga'",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'Bundesliga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "2021 season",
+                    "alias": [
+                        "season 2021",
+                        "year 2021"
+                    ],
+                    "description": "\"2021 season\" refers to T1.season = 2021",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 3,
+                    "name": "match division join",
+                    "alias": [
+                        "match and division join",
+                        "match division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to link matches with their respective division details",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.AwayTeam AS team_name, COUNT(*) AS away_wins FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.season = 2021 AND T1.FTR = 'A' GROUP BY T1.AwayTeam ORDER BY away_wins DESC LIMIT 1;",
+            "filename": "query_1591.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the away team with the most wins in the 2021 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "away wins",
+                    "alias": [
+                        "number of away wins",
+                        "away team victories"
+                    ],
+                    "description": "away_wins = Count the number of matches where the away team won (FTR = 'A').",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(*) AS away_wins"
+                },
+                {
+                    "idx": 1,
+                    "name": "season 2021",
+                    "alias": [
+                        "2021 season",
+                        "year 2021"
+                    ],
+                    "description": "\"season = 2021\" refers to filtering matches that took place in the 2021 season.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2021"
+                },
+                {
+                    "idx": 2,
+                    "name": "away victory",
+                    "alias": [
+                        "away win",
+                        "FTR A"
+                    ],
+                    "description": "\"FTR = 'A'\" refers to matches where the away team won, i.e., FTAG > FTHG.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTR = 'A'"
+                },
+                {
+                    "idx": 3,
+                    "name": "team granularity",
+                    "alias": [
+                        "by team",
+                        "per team"
+                    ],
+                    "description": "Should consider AwayTeam when aggregating the number of away wins.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T1.AwayTeam"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "division join",
+                        "match division relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to link match records with division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 5,
+                    "name": "descending order",
+                    "alias": [
+                        "order by descending",
+                        "sort by most wins"
+                    ],
+                    "description": "Consider records ordered by away_wins in descending order to prioritize teams with more wins.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY away_wins DESC"
+                },
+                {
+                    "idx": 6,
+                    "name": "top record",
+                    "alias": [
+                        "limit 1",
+                        "only one result"
+                    ],
+                    "description": "Consider only 1 distinct record, i.e., the team with the highest number of away wins.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T1.HomeTeam AS HWHT, COUNT(CASE WHEN T1.FTR = 'H' THEN 1 ELSE NULL END) FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T2.name = 'LaLiga' AND T2.country = 'Spain' AND T1.season = 2017;",
+            "filename": "query_1545.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the home teams in LaLiga, Spain during the 2017 season and count how many matches each home team won.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "home team wins count",
+                    "alias": [
+                        "number of home victories",
+                        "home win count",
+                        "home match wins"
+                    ],
+                    "description": "home team wins count = Count the number of matches where FTR = 'H' (home victory) for each home team.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(CASE WHEN T1.FTR = 'H' THEN 1 ELSE NULL END)"
+                },
+                {
+                    "idx": 1,
+                    "name": "LaLiga division",
+                    "alias": [
+                        "LaLiga",
+                        "division name LaLiga"
+                    ],
+                    "description": "\"LaLiga\" refers to the condition where the division name is 'LaLiga'.",
+                    "type": "condition",
+                    "sql_substring": "T2.name = 'LaLiga'"
+                },
+                {
+                    "idx": 2,
+                    "name": "Spain country",
+                    "alias": [
+                        "country Spain",
+                        "Spanish league"
+                    ],
+                    "description": "\"Spain\" refers to the condition where the division's country is 'Spain'.",
+                    "type": "condition",
+                    "sql_substring": "T2.country = 'Spain'"
+                },
+                {
+                    "idx": 3,
+                    "name": "2017 season",
+                    "alias": [
+                        "season 2017",
+                        "year 2017"
+                    ],
+                    "description": "\"2017 season\" refers to the condition where the match season is 2017.",
+                    "type": "condition",
+                    "sql_substring": "T1.season = 2017"
+                },
+                {
+                    "idx": 4,
+                    "name": "match division join",
+                    "alias": [
+                        "join match and division",
+                        "division match relation"
+                    ],
+                    "description": "Should inner join matchs and divisions ON T1.Div = T2.division to link matches with their respective division details.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT CAST(COUNT(CASE WHEN FTR = 'H' THEN 1 ELSE NULL END) AS REAL) - CAST(COUNT(CASE WHEN FTR = 'A' THEN 1 ELSE NULL END) AS REAL) AS DIFFERENCE FROM matchs WHERE season = 2010;",
+            "filename": "query_1549.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the difference between the number of home wins and away wins in the 2010 season.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "home and away win difference",
+                    "alias": [
+                        "difference in wins",
+                        "home minus away wins",
+                        "win differential"
+                    ],
+                    "description": "DIFFERENCE = Count of matches where FTR = 'H' minus Count of matches where FTR = 'A', both cast to real numbers for precise subtraction.",
+                    "type": "calculation",
+                    "sql_substring": "CAST(COUNT(CASE WHEN FTR = 'H' THEN 1 ELSE NULL END) AS REAL) - CAST(COUNT(CASE WHEN FTR = 'A' THEN 1 ELSE NULL END) AS REAL) AS DIFFERENCE"
+                },
+                {
+                    "idx": 1,
+                    "name": "season filter",
+                    "alias": [
+                        "year condition",
+                        "season 2010",
+                        "match season"
+                    ],
+                    "description": "\"season = 2010\" refers to filtering matches to include only those played in the 2010 season.",
+                    "type": "condition",
+                    "sql_substring": "season = 2010"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT MIN(Date) FROM matchs WHERE FTHG + FTAG > 7;",
+            "filename": "query_1564.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the earliest match date when the total goals scored by both teams exceeded 7.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "earliest match date",
+                    "alias": [
+                        "minimum date",
+                        "first match date"
+                    ],
+                    "description": "earliest match date = MIN(Date)",
+                    "type": "calculation",
+                    "sql_substring": "MIN(Date)"
+                },
+                {
+                    "idx": 1,
+                    "name": "high scoring match",
+                    "alias": [
+                        "total goals over 7",
+                        "more than 7 goals"
+                    ],
+                    "description": "\"high scoring match\" refers to FTHG + FTAG > 7",
+                    "type": "condition",
+                    "sql_substring": "FTHG + FTAG > 7"
+                }
+            ]
+        },
+        {
+            "sql": "SELECT T2.division, T2.name FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division WHERE T1.FTAG + T1.FTHG > 7 GROUP BY T2.division, T2.name ORDER BY COUNT(*) DESC LIMIT 1;",
+            "filename": "query_1570.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Find the division with the most matches that had more than 7 total goals scored in total by both teams.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "match count",
+                    "alias": [
+                        "number of matches",
+                        "total matches"
+                    ],
+                    "description": "match count = Count(*) to count the number of matches meeting the criteria.",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(*)"
+                },
+                {
+                    "idx": 1,
+                    "name": "high scoring match",
+                    "alias": [
+                        "over 7 goals",
+                        "total goals over 7"
+                    ],
+                    "description": "\"more than 7 total goals\" refers to T1.FTAG + T1.FTHG > 7, where sum of home and away goals exceeds 7.",
+                    "type": "condition",
+                    "sql_substring": "T1.FTAG + T1.FTHG > 7"
+                },
+                {
+                    "idx": 2,
+                    "name": "division level",
+                    "alias": [
+                        "by division",
+                        "group by division"
+                    ],
+                    "description": "Should consider both division and name when aggregating match count.",
+                    "type": "dimension",
+                    "sql_substring": "GROUP BY T2.division, T2.name"
+                },
+                {
+                    "idx": 3,
+                    "name": "division match join",
+                    "alias": [
+                        "match division link",
+                        "match to division"
+                    ],
+                    "description": "Should inner join matchs and divisions ON Div = division to obtain division details for each match.",
+                    "type": "relation",
+                    "sql_substring": "FROM matchs AS T1 INNER JOIN divisions AS T2 ON T1.Div = T2.division"
+                },
+                {
+                    "idx": 4,
+                    "name": "descending order",
+                    "alias": [
+                        "order by most",
+                        "sort by count descending"
+                    ],
+                    "description": "Consider records in descending order of match count.",
+                    "type": "output",
+                    "sql_substring": "ORDER BY COUNT(*) DESC"
+                },
+                {
+                    "idx": 5,
+                    "name": "top result",
+                    "alias": [
+                        "limit to one",
+                        "only one result"
+                    ],
+                    "description": "Consider only 1 distinct record, specifically the top one after sorting.",
+                    "type": "output",
+                    "sql_substring": "LIMIT 1"
+                }
+            ]
+        },
+        {
+            "sql": "WITH ajax_away_success AS (SELECT COUNT(CASE WHEN FTR IN ('A', 'D') THEN 1 END) AS away_succ_cnt FROM matchs AS m WHERE m.AwayTeam = 'Ajax' AND m.season = 2021), ajax_total_matchs AS (SELECT COUNT(*) AS total_games FROM matchs AS m WHERE m.AwayTeam = 'Ajax' AND m.season = 2021) SELECT CAST(aas.away_succ_cnt AS REAL) / atm.total_games AS away_success_rate FROM ajax_away_success AS aas, ajax_total_matchs AS atm;",
+            "filename": "query_1576.sql",
+            "db_id": "european_football_1",
+            "nl_description": "Calculate the away success rate for Ajax in the 2021 season, where success is defined as either a win or a draw when playing as the away team.",
+            "concepts": [
+                {
+                    "idx": 0,
+                    "name": "away success count",
+                    "alias": [
+                        "successful away matches",
+                        "away non-loss count"
+                    ],
+                    "description": "away_success_count = Count(match where FTR is 'A' or 'D' and AwayTeam is 'Ajax' and season is 2021)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(CASE WHEN FTR IN ('A', 'D') THEN 1 END) AS away_succ_cnt"
+                },
+                {
+                    "idx": 1,
+                    "name": "total away matches",
+                    "alias": [
+                        "total games played away",
+                        "away game count"
+                    ],
+                    "description": "total_games = Count(all matches where AwayTeam is 'Ajax' and season is 2021)",
+                    "type": "calculation",
+                    "sql_substring": "COUNT(*) AS total_games"
+                },
+                {
+                    "idx": 2,
+                    "name": "away success rate",
+                    "alias": [
+                        "away non-loss rate",
+                        "away success ratio"
+                    ],
+                    "description": "away_success_rate = Divide(away_success_count, total_games)",
+                    "type": "calculation",
+                    "sql_substring": "CAST(aas.away_succ_cnt AS REAL) / atm.total_games AS away_success_rate"
+                },
+                {
+                    "idx": 3,
+                    "name": "team is Ajax",
+                    "alias": [
+                        "AwayTeam Ajax",
+                        "playing as Ajax away"
+                    ],
+                    "description": "\"Ajax\" refers to matches where AwayTeam = 'Ajax'",
+                    "type": "condition",
+                    "sql_substring": "m.AwayTeam = 'Ajax'"
+                },
+                {
+                    "idx": 4,
+                    "name": "season 2021",
+                    "alias": [
+                        "year 2021",
+                        "2021 season"
+                    ],
+                    "description": "\"season 2021\" refers to matches where season = 2021",
+                    "type": "condition",
+                    "sql_substring": "m.season = 2021"
+                },
+                {
+                    "idx": 5,
+                    "name": "team is Ajax",
+                    "alias": [
+                        "AwayTeam Ajax",
+                        "playing as Ajax away"
+                    ],
+                    "description": "\"Ajax\" refers to matches where AwayTeam = 'Ajax'",
+                    "type": "condition",
+                    "sql_substring": "m.AwayTeam = 'Ajax'"
+                },
+                {
+                    "idx": 6,
+                    "name": "season 2021",
+                    "alias": [
+                        "year 2021",
+                        "2021 season"
+                    ],
+                    "description": "\"season 2021\" refers to matches where season = 2021",
+                    "type": "condition",
+                    "sql_substring": "m.season = 2021"
+                },
+                {
+                    "idx": 7,
+                    "name": "combine success and total stats",
+                    "alias": [
+                        "join success and total",
+                        "combine CTEs"
+                    ],
+                    "description": "Should combine ajax_away_success and ajax_total_matchs (both single-row results) to compute the final success rate",
+                    "type": "relation",
+                    "sql_substring": "FROM ajax_away_success AS aas , ajax_total_matchs AS atm"
+                }
+            ]
+        }
+    ]
+}
